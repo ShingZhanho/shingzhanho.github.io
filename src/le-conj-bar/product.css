@@ -298,18 +298,17 @@ h1 { font-size: clamp(24px, 2.1vw, 32px); font-weight: 600; line-height: 1.15; l
 .customisability-preview picture::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, transparent calc(100% - var(--photo-fade-right, 0px)), #000 100%), linear-gradient(to bottom, #000 0, transparent var(--photo-fade-vertical, 0px), transparent calc(100% - var(--photo-fade-vertical, 0px)), #000 100%); }
 
 
-/* Apple's small product viewer uses a horizontal capsule rail below the media,
-   a centred expanded card, edge paddles and an upper-right close control. */
+/* Mobile keeps one expanded card in a bottom-sticky viewer. */
 @media (max-width: 734px) {
   .customisability-copy { padding-bottom: 0; }
   .customisability-heading { padding: 80px 28px 40px; }
-  .customisability-track { position: relative; height: var(--mobile-stage-height, 600px); min-height: 0; overflow: clip; overflow-anchor: none; }
+  .customisability-track { position: relative; height: var(--mobile-stage-height, 600px); min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding-block: 74px 24px; box-sizing: border-box; overflow: clip; overflow-anchor: none; }
   .customisability-preview { position: absolute; inset: 0; height: 100%; }
   .customisability-preview picture { height: 100%; width: 100%; aspect-ratio: auto; }
   .customisability-preview picture img { object-fit: cover; object-position: center; }
   .customisability-preview picture::after { background: linear-gradient(to bottom, transparent calc(100% - 24px - var(--mobile-active-card-height, 56px) * .5), #000 calc(100% - 24px - var(--mobile-active-card-height, 56px) * .2)); }
   .settings-window { top: 48px; left: 50%; transform: translateX(-50%); width: calc(100% - 40px); max-width: 500px; }
-  .settings-capsules, .settings-capsules.has-expanded { position: absolute; inset: auto 0 24px; height: 300px; padding: 0; display: block; overflow: visible; touch-action: pan-y pinch-zoom; }
+  .settings-capsules, .settings-capsules.has-expanded { position: sticky; inset: auto 0 24px; height: var(--mobile-card-envelope, 300px); flex: 0 0 var(--mobile-card-envelope, 300px); width: 100%; padding: 0; display: block; overflow: visible; isolation: isolate; touch-action: pan-y pinch-zoom; }
   .settings-capsule-item, .has-expanded .settings-capsule-item { position: absolute; bottom: 0; left: 0; max-width: none; width: var(--mobile-width); height: var(--mobile-height); overflow: visible; transform: translateX(var(--mobile-x)); background: transparent; box-shadow: none; backdrop-filter: none; transition: none; isolation: isolate; }
   .settings-capsules.has-expanded .settings-capsule-item { z-index: 0; }
   .settings-capsules.has-expanded .settings-capsule-item.is-expanded { z-index: 1; }

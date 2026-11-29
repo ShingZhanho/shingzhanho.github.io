@@ -205,6 +205,7 @@
     copy.style.setProperty('--capsules-height', `${(items.length - 1) * 68 + tallest}px`);
     if (mobile.matches) {
       track.style.minHeight = '';
+      track.style.setProperty('--mobile-card-envelope', `${tallest}px`);
       const imageWidth = Math.min(track.clientWidth - 40, 500);
       const imageHeight = imageWidth / Number.parseFloat(getComputedStyle(track.querySelector('.settings-window')).getPropertyValue('--settings-ratio'));
       track.style.setProperty('--mobile-stage-height', `${48 + imageHeight + 28 + tallest + 24}px`);
