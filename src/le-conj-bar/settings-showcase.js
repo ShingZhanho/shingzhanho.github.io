@@ -12,10 +12,8 @@
   const items = [...document.querySelectorAll('[data-capsule]')];
   const arrows = [...document.querySelectorAll('[data-settings-direction]')];
   const mobile = window.matchMedia('(max-width: 734px)');
-  let mobileExpanded = false;
-  const mobileOffset = 28;
-  let morphDuration = .5;
-  let morphBounce = .42;
+  const morphDuration = .5;
+  const morphBounce = .16;
   let springFrame = 0;
   let springTime = 0;
   let springRemainder = 0;
@@ -75,20 +73,6 @@
     item.querySelector('.settings-capsule-detail p').prepend(heading);
   });
 
-  // Transfer coordinates between the native scrolling rail and the expanded
-  // viewport without changing the capsules' visible starting positions.
-  function shiftRailCoordinates(delta) {
-    springs.forEach((properties, index) => {
-      const state = properties['--mobile-x'];
-      if (!state) return;
-      state.value += delta;
-      state.previous += delta;
-      state.target += delta;
-      const visible = parseFloat(items[index].style.getPropertyValue('--mobile-x'));
-      items[index].style.setProperty('--mobile-x', `${visible + delta}px`);
-    });
-  }
-
   // Match the reference's centred 400px maximum card and 10px tour spacing.
   // Every capsule keeps its own geometry, so interrupted morphs continue from
   // their current position instead of replacing one stationary text box.
@@ -96,22 +80,19 @@
     if (!mobile.matches) return;
     const width = Math.min(track.clientWidth - 80, 400);
     const origin = (track.clientWidth - width) / 2;
-    let x = mobileOffset;
     items.forEach((item, index) => {
       const expandedHeight = Number.parseFloat(item.style.getPropertyValue('--expanded-height')) || 56;
-      const collapsedWidth = Number.parseFloat(item.style.getPropertyValue('--capsule-width')) || 180;
       const distance = Math.abs((index - selected) + drag / (width + 10));
-      const weight = mobileExpanded ? Math.max(0, 1 - distance) : 0;
+      const weight = Math.max(0, 1 - distance);
       const snap = capsuleStack.classList.contains('is-dragging');
-      targetProperty(index, '--mobile-x', mobileExpanded ? origin + (index - selected) * (width + 10) + drag : x + drag, snap);
-      targetProperty(index, '--mobile-width', mobileExpanded ? width : collapsedWidth, snap);
+      targetProperty(index, '--mobile-x', origin + (index - selected) * (width + 10) + drag, snap);
+      targetProperty(index, '--mobile-width', width, snap);
       targetProperty(index, '--mobile-height', 56 + (expandedHeight - 56) * weight, snap);
       targetProperty(index, '--mobile-content-opacity', weight, snap);
-      targetProperty(index, '--mobile-gradient', mobileExpanded ? Math.max(-1, Math.min(1, index - selected + drag / (width + 10))) : 0, snap);
-      targetProperty(index, '--mobile-paddle-opacity', mobileExpanded && index === selected ? Math.max(0, 1 - Math.abs(drag) / (width / 8)) : 0, snap);
-      mobilePaddles[index].inert = !mobileExpanded || index !== selected;
-      item.inert = mobileExpanded && index !== selected;
-      x += collapsedWidth + 12;
+      targetProperty(index, '--mobile-gradient', Math.max(-1, Math.min(1, index - selected + drag / (width + 10))), snap);
+      targetProperty(index, '--mobile-paddle-opacity', index === selected ? Math.max(0, 1 - Math.abs(drag) / (width / 8)) : 0, snap);
+      mobilePaddles[index].inert = index !== selected;
+      item.inert = index !== selected;
     });
   }
   // Paddles belong to the moving card, outside its rounded content mask.
@@ -130,52 +111,25 @@
     item.append(nav);
     return nav;
   });
-  const closeHolder = document.createElement('div');
-  closeHolder.className = 'settings-mobile-close-holder';
-  const closeButton = document.createElement('button');
-  closeButton.type = 'button';
-  closeButton.className = 'settings-mobile-close';
-  closeButton.setAttribute('aria-label', document.documentElement.lang.startsWith('fr') ? 'Fermer les détails' : 'Close details');
-  closeButton.innerHTML = '<span aria-hidden="true">close</span>';
-  closeHolder.append(closeButton);
-  track.append(closeHolder);
   let selected = 0;
 
   // Reuse the same controls and images on both layouts, with no duplicate IDs.
   function arrangeControls() {
     const parent = mobile.matches ? track : copy;
     if (capsuleStack.parentElement !== parent) parent.append(capsuleStack);
-    track.classList.toggle('mobile-expanded', mobile.matches && mobileExpanded);
-    closeHolder.inert = !mobile.matches || !mobileExpanded;
-    closeHolder.setAttribute('aria-hidden', String(closeHolder.inert));
     arrows.forEach(button => {
       const previous = button.dataset.settingsDirection === '-1';
       const french = document.documentElement.lang.startsWith('fr');
       button.setAttribute('aria-label', french ? (previous ? 'Page de réglages précédente' : 'Page de réglages suivante') : (previous ? 'Previous settings page' : 'Next settings page'));
     });
   }
-  closeButton.addEventListener('click', () => {
-    ++generation;
-    morphDuration = .32;
-    morphBounce = 0;
-    const widths = items.map(item => Number.parseFloat(item.style.getPropertyValue('--capsule-width')));
-    const before = widths.slice(0, selected).reduce((sum, width) => sum + width + 12, 0);
-    const inset = track.clientWidth * .0625;
-    const desiredOffset = (selected === 0 ? inset : selected === items.length - 1 ? track.clientWidth - inset - widths[selected] : (track.clientWidth - widths[selected]) / 2) - before;
-    mobileExpanded = false;
-    arrangeControls();
-    showCapsule(selected, false);
-    capsuleStack.scrollLeft = mobileOffset - desiredOffset;
-    shiftRailCoordinates(capsuleStack.scrollLeft);
-    capsules[selected].focus({ preventScroll: true });
-    positionMobileCards();
-  });
   function showCapsule(index, settled) {
     capsuleStack.classList.toggle('has-expanded', settled);
     items.forEach((item, position) => {
       const expanded = settled && position === index;
       item.classList.toggle('is-expanded', expanded);
       capsules[position].setAttribute('aria-expanded', String(expanded));
+      capsules[position].inert = mobile.matches;
       item.querySelector('.settings-capsule-detail').inert = !expanded;
     });
     positionMobileCards();
@@ -248,16 +202,14 @@
     // A stable envelope keeps the sticky anchor and chevrons stationary while
     // individual panels expand to their own measured text height.
     const tallest = Math.max(...items.map(item => parseFloat(item.style.getPropertyValue('--expanded-height'))));
-    capsuleStack.style.setProperty('--mobile-rail-width', `${56 + items.reduce((sum, item) => sum + parseFloat(item.style.getPropertyValue('--capsule-width')), 0) + (items.length - 1) * 12}px`);
     copy.style.setProperty('--capsules-height', `${(items.length - 1) * 68 + tallest}px`);
     if (mobile.matches) {
       track.style.minHeight = '';
-      track.style.setProperty('--mobile-max-card-height', `${tallest}px`);
       const imageWidth = Math.min(track.clientWidth - 40, 500);
       const imageHeight = imageWidth / Number.parseFloat(getComputedStyle(track.querySelector('.settings-window')).getPropertyValue('--settings-ratio'));
       track.style.setProperty('--mobile-stage-height', `${48 + imageHeight + 28 + tallest + 24}px`);
       track.style.setProperty('--mobile-image-height', `${imageHeight}px`);
-      showCapsule(selected, mobileExpanded);
+      showCapsule(selected, true);
       return;
     }
     if (springFrame) cancelAnimationFrame(springFrame);
@@ -306,17 +258,7 @@
       const currentGeneration = ++generation;
       pages[index].decode().then(() => {
         if (currentGeneration !== generation || !mobile.matches) return;
-        morphDuration = .5;
-        morphBounce = mobileExpanded ? .16 : .42;
-        if (!mobileExpanded) {
-          // Preserve the rail's current locations as the morph's starting state.
-          positionMobileCards();
-          shiftRailCoordinates(-capsuleStack.scrollLeft);
-          void capsuleStack.offsetWidth;
-        }
         selected = index;
-        mobileExpanded = true;
-        capsuleStack.scrollLeft = 0;
         arrangeControls();
         showCapsule(index, true);
         pages.forEach((page, position) => {
@@ -332,11 +274,10 @@
   let touchStart = null;
   let touchDelta = 0;
   capsuleStack.addEventListener('touchstart', event => {
-    touchStart = mobile.matches && mobileExpanded && event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+    touchStart = mobile.matches && event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
     touchDelta = 0;
   }, { passive: true });
   capsuleStack.addEventListener('touchmove', event => {
-    if (!mobileExpanded) return;
     if (!mobile.matches || !touchStart || event.touches.length !== 1) {
       touchStart = null;
       capsuleStack.classList.remove('is-dragging');
@@ -351,10 +292,9 @@
     positionMobileCards(dx);
   }, { passive: true });
   function finishSwipe(cancelled = false) {
-    if (!mobileExpanded) return;
     capsuleStack.classList.remove('is-dragging');
     if (!cancelled && touchStart && mobile.matches) {
-      if (mobileExpanded && Math.abs(touchDelta) > 50) {
+      if (Math.abs(touchDelta) > 50) {
         goToPage(Math.max(0, Math.min(pages.length - 1, selected + (touchDelta < 0 ? 1 : -1))));
       }
     }
