@@ -1,3 +1,11 @@
+// Keep the graded SDR image for older browsers, even on an HDR screen.
+// The media query also responds when the window moves between displays.
+if (CSS.supports('dynamic-range-limit', 'no-limit')) {
+  document.querySelectorAll('[data-hdr-source]').forEach(source => {
+    source.media = '(dynamic-range: high)';
+  });
+}
+
 const opening = document.querySelector('.opening');
 const video = document.querySelector('.opening-video');
 const button = document.querySelector('.playback');

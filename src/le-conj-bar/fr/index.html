@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="fr">
 <head>
+  <link rel="stylesheet" href="/assets/pinch-zoom.css">
+  <script src="/assets/pinch-zoom.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le Conj Bar — Conjuguez partout, à tout moment.</title>
@@ -14,6 +16,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <script src="/le-conj-bar/product.js?v=17" defer></script>
   <script src="/le-conj-bar/controls-entrance.js?v=1" defer></script>
+  <script src="/le-conj-bar/settings-showcase.js" defer></script>
   <link rel="stylesheet" href="/le-conj-bar/navigation.css">
   <script src="/le-conj-bar/navigation.js" defer></script>
 </head>
@@ -82,6 +85,57 @@
           <button type="button" aria-label="C’est conjugué." aria-controls="step-5" aria-current="false"><span></span></button>
         </nav>
         <button class="steps-playback" type="button" aria-label="Lancer le diaporama"><span class="gallery-symbol" aria-hidden="true">play_arrow</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="customisability" id="customisability" aria-labelledby="customisability-title">
+      <div class="customisability-content">
+        <div class="customisability-copy">
+        <header class="customisability-heading">
+          <p class="customisability-eyebrow">Personnalisation</p>
+          <h2 id="customisability-title">À vous.<br>Rien qu’à vous.</h2>
+        </header>
+        <nav class="settings-capsules" aria-label="Pages des réglages">
+          <div class="settings-capsule-item" data-capsule="0">
+          <button class="settings-capsule" type="button" data-settings-page="0" aria-expanded="false" aria-controls="settings-detail-0"><span class="settings-capsule-icon" aria-hidden="true">add_circle</span><span>Général</span></button>
+          <div class="settings-capsule-detail" id="settings-detail-0" inert><p><strong>Général.</strong> Texte de présentation provisoire de ces réglages.</p></div>
+          </div>
+          <div class="settings-capsule-item" data-capsule="1">
+          <button class="settings-capsule" type="button" data-settings-page="1" aria-expanded="false" aria-controls="settings-detail-1"><span class="settings-capsule-icon" aria-hidden="true">add_circle</span><span>Raccourcis clavier</span></button>
+          <div class="settings-capsule-detail" id="settings-detail-1" inert><p><strong>Raccourcis clavier.</strong> Texte de présentation provisoire de ces réglages.</p></div>
+          </div>
+          <div class="settings-capsule-item" data-capsule="2">
+          <button class="settings-capsule" type="button" data-settings-page="2" aria-expanded="false" aria-controls="settings-detail-2"><span class="settings-capsule-icon" aria-hidden="true">add_circle</span><span>Apparence</span></button>
+          <div class="settings-capsule-detail" id="settings-detail-2" inert><p><strong>Apparence.</strong> Texte de présentation provisoire de ces réglages.</p></div>
+          </div>
+          <div class="settings-capsule-item" data-capsule="3">
+          <button class="settings-capsule" type="button" data-settings-page="3" aria-expanded="false" aria-controls="settings-detail-3"><span class="settings-capsule-icon" aria-hidden="true">add_circle</span><span>Codes des temps</span></button>
+          <div class="settings-capsule-detail" id="settings-detail-3" inert><p><strong>Codes des temps.</strong> Texte de présentation provisoire de ces réglages.</p></div>
+          </div>
+          <div class="settings-capsule-item" data-capsule="4">
+          <button class="settings-capsule" type="button" data-settings-page="4" aria-expanded="false" aria-controls="settings-detail-4"><span class="settings-capsule-icon" aria-hidden="true">add_circle</span><span>Pronoms</span></button>
+          <div class="settings-capsule-detail" id="settings-detail-4" inert><p><strong>Pronoms.</strong> Texte de présentation provisoire de ces réglages.</p></div>
+          </div>
+          <div class="settings-capsule-arrows"><button type="button" data-settings-direction="-1" aria-label="Page de réglages précédente"><span aria-hidden="true">expand_more</span></button><button type="button" data-settings-direction="1" aria-label="Page de réglages suivante"><span aria-hidden="true">expand_more</span></button></div>
+        </nav>
+        </div>
+        <div class="customisability-track">
+          <div class="customisability-preview">
+          <picture>
+            <source data-hdr-source media="not all" srcset="/le-conj-bar/assets/customisability-hdr.png" type="image/png">
+            <img src="/le-conj-bar/assets/customisability-sdr.png" width="1600" height="1200" alt="" loading="lazy" decoding="async">
+          </picture>
+            <div class="settings-window" style="--settings-width:709px;--settings-ratio:1.18166667">
+              <div class="settings-window-blur" aria-hidden="true"></div>
+              <div class="settings-pages">
+                <img class="settings-page is-active" src="/le-conj-bar/assets/settings/fr/general.png" width="1418" height="1200" alt="Général" aria-hidden="false" decoding="async" loading="lazy">
+                <img class="settings-page" src="/le-conj-bar/assets/settings/fr/keyboard.png" width="1418" height="1200" alt="Raccourcis clavier" aria-hidden="true" decoding="async" loading="lazy">
+                <img class="settings-page" src="/le-conj-bar/assets/settings/fr/appearance.png" width="1418" height="1200" alt="Apparence" aria-hidden="true" decoding="async" loading="lazy">
+                <img class="settings-page" src="/le-conj-bar/assets/settings/fr/tense-codes.png" width="1418" height="1200" alt="Codes des temps" aria-hidden="true" decoding="async" loading="lazy">
+                <img class="settings-page" src="/le-conj-bar/assets/settings/fr/pronoun.png" width="1418" height="1200" alt="Pronoms" aria-hidden="true" decoding="async" loading="lazy">
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
