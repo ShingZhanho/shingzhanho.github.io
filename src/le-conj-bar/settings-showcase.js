@@ -67,6 +67,10 @@
   // Measure at the final panel width; the clipping box can then contract
   // without reflowing the paragraph during its exit animation.
   function measureCapsules() {
+    const photo = stage.querySelector('picture');
+    const height = Math.min(stage.clientHeight, 1200);
+    photo.style.setProperty('--photo-fade-right', stage.clientWidth > height * 4 / 3 + 1 ? '160px' : '0px');
+    photo.style.setProperty('--photo-fade-vertical', stage.clientHeight > height + 1 ? '120px' : '0px');
     const style = getComputedStyle(capsuleStack);
     const width = capsuleStack.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     items.forEach((item, index) => {
