@@ -296,3 +296,59 @@ h1 { font-size: clamp(24px, 2.1vw, 32px); font-weight: 600; line-height: 1.15; l
 .customisability-preview picture { position: absolute; left: 0; top: 50%; transform: translateY(-50%); height: min(100%, 1200px); width: auto; aspect-ratio: 4 / 3; max-width: none; }
 .customisability-preview picture img { object-fit: fill; }
 .customisability-preview picture::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, transparent calc(100% - var(--photo-fade-right, 0px)), #000 100%), linear-gradient(to bottom, #000 0, transparent var(--photo-fade-vertical, 0px), transparent calc(100% - var(--photo-fade-vertical, 0px)), #000 100%); }
+
+
+@font-face { font-family: "Close Symbols"; font-style: normal; font-weight: 400; font-display: block; src: url("/assets/fonts/MaterialSymbolsRounded-close.ttf") format("truetype"); }
+.settings-mobile-close, .settings-mobile-heading, .settings-mobile-paddles, .settings-mobile-close-holder { display: none; }
+/* Apple's small product viewer uses a horizontal capsule rail below the media,
+   a centred expanded card, edge paddles and an upper-right close control. */
+@media (max-width: 734px) {
+  .customisability-copy { padding-bottom: 0; }
+  .customisability-heading { padding: 80px 28px 40px; }
+  .customisability-track { position: relative; height: var(--mobile-stage-height, 600px); min-height: 0; overflow: clip; overflow-anchor: none; }
+  .customisability-preview { position: absolute; inset: 0; height: 100%; }
+  .customisability-preview picture { height: 100%; width: 100%; aspect-ratio: auto; }
+  .customisability-preview picture img { object-fit: cover; object-position: center; }
+  .customisability-preview picture::after { background: linear-gradient(to bottom, transparent calc(100% - 24px - var(--mobile-active-card-height, 56px) * .5), #000 calc(100% - 24px - var(--mobile-active-card-height, 56px) * .2)); }
+  .settings-window { top: 48px; left: 50%; transform: translateX(-50%); width: calc(100% - 40px); max-width: 500px; }
+  .settings-capsules, .settings-capsules.has-expanded { position: absolute; inset: auto 0 24px; height: 300px; padding: 0; display: block; overflow: visible; touch-action: pan-y pinch-zoom; }
+  .settings-capsule-item, .has-expanded .settings-capsule-item { position: absolute; bottom: 0; left: 0; max-width: none; width: var(--mobile-width); height: var(--mobile-height); overflow: visible; transform: translateX(var(--mobile-x)); background: transparent; box-shadow: none; backdrop-filter: none; transition: none; isolation: isolate; }
+  .settings-capsules.has-expanded .settings-capsule-item { z-index: 0; }
+  .settings-capsules.has-expanded .settings-capsule-item.is-expanded { z-index: 1; }
+  .settings-capsule-item::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background-image: linear-gradient(90deg, transparent calc(33.33333% - 144px), rgb(42 42 45 / .72) calc(33.33333% - 36px), rgb(42 42 45 / .72) calc(66.66666% + 36px), transparent calc(66.66666% + 144px)); background-position: calc(50% + var(--mobile-gradient, 0) * 50%) 50%; background-size: 300% 100%; background-repeat: no-repeat; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+  .settings-capsule-item .settings-capsule, .settings-capsule-item:not(.is-expanded) .settings-capsule { padding: 0 32px 0 16px; height: 56px; max-width: none; width: var(--capsule-width); font-size: 17px; opacity: 1; visibility: visible; transform: scale(1); transition: opacity 300ms ease-out 200ms, transform 300ms ease-out 200ms; }
+  .settings-capsules.has-expanded .settings-capsule-item .settings-capsule { opacity: 0; visibility: visible; transform: scale(.8); pointer-events: none; transition: opacity 200ms ease-out, transform 300ms ease-out; }
+  .settings-mobile-heading { display: inline; font-weight: 600; }
+  .settings-capsule-item .settings-capsule-detail { opacity: var(--mobile-content-opacity, 0); }
+  .settings-capsule-item .settings-capsule-detail p { width: var(--expanded-width); max-width: none; padding: 24px; font-size: 14px; line-height: 20px; letter-spacing: -.016em; opacity: 0; transform: translateY(24px); transition: opacity 200ms ease-out, transform 300ms ease-out; }
+  .settings-capsules.has-expanded .settings-capsule-detail p { opacity: 1; transform: translateY(0); transition: opacity 420ms ease-out 200ms, transform 420ms ease-out; }
+  .settings-capsules .settings-capsule-arrows { display: none; }
+  .settings-mobile-paddles { display: block; position: absolute; left: 0; bottom: 0; width: 100%; height: 88px; opacity: var(--mobile-paddle-opacity, 0); pointer-events: none; }
+  .settings-mobile-paddles button { position: absolute; bottom: 0; width: calc((100vw - var(--expanded-width)) / 2); height: 88px; display: flex; align-items: flex-end; padding: 0; border: 0; border-radius: 0; color: #f5f5f7; background: transparent; cursor: pointer; }
+  .settings-capsule-item.is-expanded .settings-mobile-paddles button { pointer-events: auto; }
+  .settings-mobile-paddles button:disabled { display: none; }
+  .settings-mobile-paddles .previous { right: 100%; justify-content: flex-end; }
+  .settings-mobile-paddles .next { left: 100%; justify-content: flex-start; }
+  .settings-mobile-paddles span { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 56px; font: 400 28px/1 "FAQ Symbols"; font-feature-settings: "liga"; }
+  .settings-mobile-paddles .previous span { margin-inline-end: 10px; transform: rotate(90deg); }
+  .settings-mobile-paddles .next span { margin-inline-start: 10px; transform: rotate(-90deg); }
+  .settings-mobile-paddles button:focus-visible { outline: 2px solid #2997ff; outline-offset: -3px; }
+  .settings-mobile-close-holder { display: flex; flex-direction: column; position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+  .settings-mobile-close { position: sticky; display: grid; place-items: center; top: calc(var(--floating-nav-height) + 20px); margin: 20px 20px calc(var(--mobile-max-card-height, 56px) + 42px) auto; flex-shrink: 0; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgb(42 42 45 / .72); color: #f5f5f7; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); cursor: pointer; opacity: 0; transform: scale(.8); transition: opacity 200ms ease-out, transform 320ms ease-out; }
+  .mobile-expanded .settings-mobile-close { opacity: 1; transform: scale(1); pointer-events: auto; }
+  .settings-mobile-close span { font: 400 24px/1 "Close Symbols"; font-feature-settings: "liga"; }
+  .settings-mobile-close:focus-visible { outline: 2px solid #2997ff; outline-offset: 4px; }
+
+}
+
+@media (max-width: 734px) and (prefers-reduced-motion: reduce) {
+  .settings-capsule-item, .has-expanded .settings-capsule-detail p { transition: none; }
+}
+
+@media (max-width: 734px) and (hover: hover) {
+  .settings-capsule-arrows button:not(:disabled):hover span { background: transparent; }
+}
+
+@media (max-width: 734px) and (prefers-reduced-motion: reduce) {
+  .settings-capsules .settings-capsule-item .settings-capsule, .settings-capsules .settings-capsule-detail p, .settings-mobile-close { transition: none; }
+}
