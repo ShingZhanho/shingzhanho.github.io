@@ -1,0 +1,12 @@
+.build/
+__pycache__/
+src/le-conj-bar/media/*.mp4
+src/le-conj-bar/media/*.png
+
+.DS_Store
+!src/le-conj-bar/media/opening.mp4
+!src/le-conj-bar/media/opening-poster.png
+
+# Native application and animation source must stay outside this public repository.
+*.swift
+src/le-conj-bar/animation/

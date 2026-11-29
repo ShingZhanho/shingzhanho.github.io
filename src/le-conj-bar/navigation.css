@@ -1,0 +1,13 @@
+@import url("/le-conj-bar/scroll-lock.css");
+@font-face { font-family: "Main Navigation Symbols"; font-style: normal; font-weight: 400; font-display: block; src: url("/assets/fonts/MaterialSymbolsRounded-menu.ttf") format("truetype"); }
+.product-nav .nav-toggle { display: none; }
+@media (max-width: 734px) {
+  .product-nav { z-index: 11; min-height: 44px; display: flex; justify-content: flex-end; padding-inline: 20px; }
+  .product-nav .nav-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; background: transparent; color: #e5e5e7; cursor: pointer; }
+  .product-nav .nav-toggle span { font-family: "Main Navigation Symbols"; font-size: 26px; line-height: 1; font-feature-settings: "liga"; }
+  .product-nav nav.nav-panel { position: fixed; inset: 0; z-index: 20; height: auto; max-width: none; margin: 0; padding: 54px 48px 40px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 0; background: #161617; overflow-y: auto; visibility: hidden; opacity: 0; transform: translateY(-12px); transition: opacity .25s ease, transform .3s ease, visibility 0s .3s; }
+  .product-nav .nav-toggle[aria-expanded="true"] + .nav-panel { visibility: visible; opacity: 1; transform: translateY(0); transition-delay: 0s; }
+  .product-nav nav.nav-panel a { height: auto; min-height: 46px; font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -.025em; padding-block: 6px; }
+  .product-nav .nav-toggle[aria-expanded="true"] { position: fixed; z-index: 21; top: 0; right: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .product-nav nav.nav-panel { transition: none; } }

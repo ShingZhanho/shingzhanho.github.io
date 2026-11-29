@@ -1,0 +1,3 @@
+**/.deploy-hook
+**/.deploy-ignore
+**/__pycache__/

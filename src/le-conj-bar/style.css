@@ -1,0 +1,16 @@
+@import url("/assets/typography.css");
+
+[hidden] { display: none !important; }
+html { color-scheme: light dark; }
+body { max-width: 720px; margin: 0 auto; padding: 28px 24px 48px; font: 16px/1.65 "Inter", sans-serif; color: #202020; background: #fff; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+header picture, header img { display: block; width: 36px; height: 36px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+a { color: #164f91; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+h1 { font-size: 28px; line-height: 1.3; margin: 0 0 12px; }
+h2 { font-size: 19px; line-height: 1.4; margin: 28px 0 8px; }
+p { margin: 0 0 14px; }
+footer { margin-top: 40px; font-size: 14px; }
+@media (prefers-color-scheme: dark) { body { background: #171717; color: #e8e8e8; } a { color: #9bc7ff; } }
+@media (max-width: 480px) { body { padding: 24px 20px 40px; } header { align-items: flex-start; } nav { justify-content: flex-end; } h1 { font-size: 25px; } }

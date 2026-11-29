@@ -1,0 +1,44 @@
+Deployment tools
+================
+Requirements: Python 3, Git, and any interpreters declared by your own hooks.
+The GitHub Pages deployment runs on Ubuntu.
+
+python3 tools/prepare-deploy.py /path/to/new/staging-directory
+
+This copies tracked and non-ignored untracked repository files into a new staging
+folder. It runs hooks and then removes excluded files only within that copy’s src/. Pages uploads
+only staging-directory/src, keeping / mapped to src. Existing output directories
+are rejected so stale output cannot leak into a deployment.
+
+.deploy-hook
+------------
+Control files outside src/ have no effect. All commands take the staged repository
+root as their argument, not the src directory itself.
+
+Place a script named .deploy-hook in src/ or any folder beneath it. Its first line must
+be a shebang, for example #!/usr/bin/env python3 or #!/bin/sh. Executable permission
+is added in staging if necessary. Hooks execute directly via their shebang.
+
+Hooks execute from deepest folders to shallowest folders, with lexical ordering
+for equal depths. Each hook's working directory is its containing directory.
+DEPLOY_ROOT contains the absolute staging root. A non-zero exit stops deployment.
+The hook list is discovered once: hooks created by other hooks do not run in the
+same build. Hooks must be trusted repository code; they are not sandboxed.
+
+python3 tools/run-deploy-hooks.py /path/to/staging-directory
+
+.deploy-ignore
+--------------
+Only .deploy-ignore files inside src/ are read. Works like .gitignore, using Git's own matcher. Rules are relative to the folder
+containing each .deploy-ignore. Supports comments, escaped characters, / anchoring,
+** patterns, directory exclusions and ! negations. As with Git, an excluded parent
+must be re-included before files beneath it can be re-included. Regular .gitignore
+files and global ignore settings do not control this cleanup.
+
+python3 tools/apply-deploy-ignore.py /path/to/staging-directory --dry-run
+python3 tools/apply-deploy-ignore.py /path/to/staging-directory
+
+Cleanup deletes files, so use a disposable staging copy. The tool refuses a root
+containing .git. Symlinks are rejected by staging, hooks and cleanup to prevent
+traversal outside the staging tree. Hook and ignore control files are excluded
+by src/.deploy-ignore, rather than by hidden matcher rules.

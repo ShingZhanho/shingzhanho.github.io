@@ -1,0 +1,4 @@
+/* Retain the native scrollbar track while disabling document scrolling. */
+html { scrollbar-gutter: stable; }
+html.main-menu-open { overflow-y: scroll; }
+html.main-menu-open body { position: fixed; left: 0; right: 0; }
