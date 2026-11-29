@@ -131,7 +131,8 @@ h1 { font-size: clamp(24px, 2.1vw, 32px); font-weight: 600; line-height: 1.15; l
 
 @font-face { font-family: "FAQ Symbols"; font-style: normal; font-weight: 400; font-display: block; src: url("/assets/fonts/MaterialSymbolsRounded-expand.ttf") format("truetype"); }
 .faq { padding: 120px 0 160px; background: #000; scroll-margin-top: 76px; }
-.faq-content { width: 87.5%; max-width: 1680px; margin-inline: auto; }
+/* Include the settings navigation gutter and its 36px visible chevron surface. */
+.faq-content { width: 87.5%; max-width: calc(1160px + clamp(64px, 6.25vw, 90px) + 36px); margin-inline: auto; }
 .faq h2 { margin: 0 0 40px; font-size: 48px; line-height: 1.0835; font-weight: 600; letter-spacing: -.035em; }
 .faq-item { border-top: 1px solid #424245; }
 .faq-item:first-child { border-top: 0; }
