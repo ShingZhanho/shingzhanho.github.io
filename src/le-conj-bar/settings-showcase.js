@@ -217,7 +217,7 @@
     springFrame = 0;
     items.forEach(item => { item.inert = false; });
     const trackTop = window.scrollY + track.getBoundingClientRect().top;
-    // Five equal intervals, followed immediately by the shared sticky release.
+    // One interval per settings page, followed immediately by the shared sticky release.
     track.style.minHeight = `${sequenceStart() - trackTop + pages.length * document.documentElement.clientHeight * .65 + document.documentElement.clientHeight}px`;
   }
 
@@ -272,6 +272,28 @@
     const destination = sequenceStart() + index * document.documentElement.clientHeight * .65 + 1;
     window.scrollTo({ top: destination, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
+  // Footnote return links reveal the Languages card before restoring focus.
+  document.querySelectorAll('.footnote-back[href="#footnote-2-ref"], .footnote-back[href="#footnote-3-ref"]').forEach(link => {
+    link.addEventListener('click', async event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const index = items.findIndex(item => item.querySelector('#footnote-2-ref'));
+      if (index < 0) return;
+      try { await pages[index].decode(); } catch { return; }
+      ++generation;
+      selected = index;
+      showCapsule(index, true);
+      pages.forEach((page, position) => {
+        page.classList.toggle('is-active', position === index);
+        page.setAttribute('aria-hidden', String(position !== index));
+      });
+      if (mobile.matches) track.scrollIntoView({ block: 'center', behavior: 'instant' });
+      else window.scrollTo({ top: sequenceStart() + index * document.documentElement.clientHeight * .65 + 1, behavior: 'instant' });
+      const target = document.querySelector(link.getAttribute('href'));
+      target.focus({ preventScroll: true });
+      history.replaceState(null, '', link.getAttribute('href'));
+    });
+  });
   let touchStart = null;
   let touchDelta = 0;
   capsuleStack.addEventListener('touchstart', event => {
@@ -306,7 +328,7 @@
   capsuleStack.addEventListener('touchcancel', () => finishSwipe(true), { passive: true });
   capsules.forEach((button, index) => button.addEventListener('click', () => goToPage(index)));
   arrows.forEach(button => button.addEventListener('click', () => goToPage(Math.max(0, Math.min(pages.length - 1, selected + Number(button.dataset.settingsDirection))))));
-  // Fetch all five only when approaching the section, before their thresholds.
+  // Fetch the settings images only when approaching the section, before their thresholds.
   const preload = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
     pages.forEach(page => { page.loading = 'eager'; page.decode().catch(() => {}); });
