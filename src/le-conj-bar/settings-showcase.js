@@ -13,7 +13,7 @@
   const arrows = [...document.querySelectorAll('[data-settings-direction]')];
   const mobile = window.matchMedia('(max-width: 734px)');
   let mobileExpanded = false;
-  let mobileOffset = 28;
+  const mobileOffset = 28;
   let morphDuration = .5;
   let morphBounce = .42;
   let springFrame = 0;
@@ -74,6 +74,20 @@
     heading.textContent = capsules[index].lastElementChild.textContent + '. ';
     item.querySelector('.settings-capsule-detail p').prepend(heading);
   });
+
+  // Transfer coordinates between the native scrolling rail and the expanded
+  // viewport without changing the capsules' visible starting positions.
+  function shiftRailCoordinates(delta) {
+    springs.forEach((properties, index) => {
+      const state = properties['--mobile-x'];
+      if (!state) return;
+      state.value += delta;
+      state.previous += delta;
+      state.target += delta;
+      const visible = parseFloat(items[index].style.getPropertyValue('--mobile-x'));
+      items[index].style.setProperty('--mobile-x', `${visible + delta}px`);
+    });
+  }
 
   // Match the reference's centred 400px maximum card and 10px tour spacing.
   // Every capsule keeps its own geometry, so interrupted morphs continue from
@@ -147,10 +161,12 @@
     const widths = items.map(item => Number.parseFloat(item.style.getPropertyValue('--capsule-width')));
     const before = widths.slice(0, selected).reduce((sum, width) => sum + width + 12, 0);
     const inset = track.clientWidth * .0625;
-    mobileOffset = (selected === 0 ? inset : selected === items.length - 1 ? track.clientWidth - inset - widths[selected] : (track.clientWidth - widths[selected]) / 2) - before;
+    const desiredOffset = (selected === 0 ? inset : selected === items.length - 1 ? track.clientWidth - inset - widths[selected] : (track.clientWidth - widths[selected]) / 2) - before;
     mobileExpanded = false;
     arrangeControls();
     showCapsule(selected, false);
+    capsuleStack.scrollLeft = mobileOffset - desiredOffset;
+    shiftRailCoordinates(capsuleStack.scrollLeft);
     capsules[selected].focus({ preventScroll: true });
     positionMobileCards();
   });
@@ -232,6 +248,7 @@
     // A stable envelope keeps the sticky anchor and chevrons stationary while
     // individual panels expand to their own measured text height.
     const tallest = Math.max(...items.map(item => parseFloat(item.style.getPropertyValue('--expanded-height'))));
+    capsuleStack.style.setProperty('--mobile-rail-width', `${56 + items.reduce((sum, item) => sum + parseFloat(item.style.getPropertyValue('--capsule-width')), 0) + (items.length - 1) * 12}px`);
     copy.style.setProperty('--capsules-height', `${(items.length - 1) * 68 + tallest}px`);
     if (mobile.matches) {
       track.style.minHeight = '';
@@ -294,6 +311,7 @@
         if (!mobileExpanded) {
           // Preserve the rail's current locations as the morph's starting state.
           positionMobileCards();
+          shiftRailCoordinates(-capsuleStack.scrollLeft);
           void capsuleStack.offsetWidth;
         }
         selected = index;
@@ -314,10 +332,11 @@
   let touchStart = null;
   let touchDelta = 0;
   capsuleStack.addEventListener('touchstart', event => {
-    touchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+    touchStart = mobile.matches && mobileExpanded && event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
     touchDelta = 0;
   }, { passive: true });
   capsuleStack.addEventListener('touchmove', event => {
+    if (!mobileExpanded) return;
     if (!mobile.matches || !touchStart || event.touches.length !== 1) {
       touchStart = null;
       capsuleStack.classList.remove('is-dragging');
@@ -332,13 +351,11 @@
     positionMobileCards(dx);
   }, { passive: true });
   function finishSwipe(cancelled = false) {
+    if (!mobileExpanded) return;
     capsuleStack.classList.remove('is-dragging');
     if (!cancelled && touchStart && mobile.matches) {
       if (mobileExpanded && Math.abs(touchDelta) > 50) {
         goToPage(Math.max(0, Math.min(pages.length - 1, selected + (touchDelta < 0 ? 1 : -1))));
-      } else if (!mobileExpanded) {
-        const total = items.reduce((sum, item) => sum + Number.parseFloat(item.style.getPropertyValue('--capsule-width')) + 12, 16);
-        mobileOffset = Math.min(28, Math.max(track.clientWidth - total, mobileOffset + touchDelta));
       }
     }
     touchStart = null;

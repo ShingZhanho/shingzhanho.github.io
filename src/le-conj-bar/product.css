@@ -312,7 +312,12 @@ h1 { font-size: clamp(24px, 2.1vw, 32px); font-weight: 600; line-height: 1.15; l
   .customisability-preview picture::after { background: linear-gradient(to bottom, transparent calc(100% - 24px - var(--mobile-active-card-height, 56px) * .5), #000 calc(100% - 24px - var(--mobile-active-card-height, 56px) * .2)); }
   .settings-window { top: 48px; left: 50%; transform: translateX(-50%); width: calc(100% - 40px); max-width: 500px; }
   .settings-capsules, .settings-capsules.has-expanded { position: absolute; inset: auto 0 24px; height: 300px; padding: 0; display: block; overflow: visible; touch-action: pan-y pinch-zoom; }
+  /* Native scrolling supplies release momentum and Safari's elastic edges. */
+  .settings-capsules:not(.has-expanded) { overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y pinch-zoom; scrollbar-width: none; }
+  .settings-capsules:not(.has-expanded)::-webkit-scrollbar { display: none; }
+  .settings-capsules:not(.has-expanded)::after { content: ""; display: block; width: var(--mobile-rail-width); height: 1px; pointer-events: none; }
   .settings-capsule-item, .has-expanded .settings-capsule-item { position: absolute; bottom: 0; left: 0; max-width: none; width: var(--mobile-width); height: var(--mobile-height); overflow: visible; transform: translateX(var(--mobile-x)); background: transparent; box-shadow: none; backdrop-filter: none; transition: none; isolation: isolate; }
+  .settings-capsules:not(.has-expanded) .settings-capsule-item { overflow: clip; }
   .settings-capsules.has-expanded .settings-capsule-item { z-index: 0; }
   .settings-capsules.has-expanded .settings-capsule-item.is-expanded { z-index: 1; }
   .settings-capsule-item::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background-image: linear-gradient(90deg, transparent calc(33.33333% - 144px), rgb(42 42 45 / .72) calc(33.33333% - 36px), rgb(42 42 45 / .72) calc(66.66666% + 36px), transparent calc(66.66666% + 144px)); background-position: calc(50% + var(--mobile-gradient, 0) * 50%) 50%; background-size: 300% 100%; background-repeat: no-repeat; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
