@@ -89,14 +89,14 @@ h1 { font-size: clamp(24px, 2.1vw, 32px); font-weight: 600; line-height: 1.15; l
 .step-stationary { position: absolute; top: 54px; left: 50%; transform: translateX(-50%); width: min(440px, calc(var(--gallery-width) - 48px)); aspect-ratio: 240 / 38; overflow: hidden; border-radius: 8px; }
 .step-image { position: absolute; inset: 0; display: block; width: 100%; height: auto; opacity: 0; }
 .step-image:first-child { opacity: 1; }
-.steps-controls-track { position: absolute; z-index: 2; inset: 220px 0 0; display: flex; flex-direction: column; pointer-events: none; }
-.steps-control-dock { position: sticky; bottom: 28px; width: max-content; margin: auto auto 56px; display: flex; align-items: center; gap: 14px; pointer-events: auto; }
+.steps-controls-track { position: absolute; z-index: 2; inset: 220px 0 0; display: flex; flex-direction: column; pointer-events: none; overflow: clip; }
+.steps-control-dock { position: sticky; bottom: 32px; width: max-content; margin: auto auto 56px; display: flex; align-items: center; gap: 16px; pointer-events: auto; }
 .steps-controls, .steps-playback { border: 0; background: rgba(42,42,45,.72); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); border-radius: 40px; }
-.steps-controls { display: flex; align-items: center; padding: 8px 14px; }
-.steps-controls button { display: grid; place-items: center; width: 32px; height: 40px; padding: 0; border: 0; background: transparent; cursor: pointer; transition: width .3s ease; }
+.steps-controls { --step-dot-growth: 40px; display: flex; align-items: center; padding: 8px 16px; }
+.steps-controls button { display: grid; place-items: center; width: 24px; height: 40px; padding: 0; border: 0; background: transparent; cursor: pointer; transition: width .3s ease; }
 .steps-controls button span { width: 8px; height: 8px; border-radius: 8px; background: #a1a1a6; transition: width .3s ease, background .3s ease; }
-.steps-controls button[aria-current="true"] { width: 52px; }
-.steps-controls button[aria-current="true"] span { width: 36px; background: #77777c; }
+.steps-controls button[aria-current="true"] { width: calc(24px + var(--step-dot-growth)); }
+.steps-controls button[aria-current="true"] span { width: calc(8px + var(--step-dot-growth)); background: #77777c; }
 .steps-playback { display: grid; place-items: center; width: 56px; height: 56px; color: #f5f5f7; cursor: pointer; }
 .steps-playback:hover { background: rgba(73,73,76,.726); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -168,3 +168,29 @@ h1 { font-size: clamp(24px, 2.1vw, 32px); font-weight: 600; line-height: 1.15; l
 .opening-video[hidden], .opening-still[hidden] { display: none; }
 
 @media (prefers-reduced-motion: reduce) { .steps-controls button, .steps-controls button span { transition: none; } }
+
+/* Decorative layers let the material expand without stretching the controls. */
+.steps-control-dock.entrance-pending { visibility: hidden; }
+.entrance-running .steps-controls,
+.entrance-running .steps-playback { position: relative; isolation: isolate; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.controls-intro-surface { position: absolute; z-index: -1; left: 50%; top: 50%; transform: translate(-50%, -50%); will-change: transform; border-radius: 28px; background: rgb(42,42,45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); pointer-events: none; }
+.controls-intro-blob { position: absolute; left: 50%; top: 0; border-radius: 56px; background: #2a2a2d; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .steps-control-dock.entrance-pending { visibility: visible; } }
+
+/* One shared progress value keeps selection and entrance geometry in sync. */
+@property --controls-intro-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+.steps-control-dock.entrance-running { --controls-intro-progress: 0; }
+.entrance-running .steps-controls button,
+.entrance-running .steps-controls button span { transition: none; }
+.entrance-running .steps-controls button[aria-current="true"] {
+  width: calc(24px + var(--step-dot-growth) * var(--controls-intro-progress));
+}
+.entrance-running .steps-controls button[aria-current="true"] span {
+  width: calc(8px + var(--step-dot-growth) * var(--controls-intro-progress));
+}
+
+@media (max-width: 734px) { .steps-controls { --step-dot-growth: 24px; } }
