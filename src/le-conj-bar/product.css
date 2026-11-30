@@ -120,6 +120,7 @@ h1 { font-size: clamp(24px, 2.1vw, 32px); font-weight: 600; line-height: 1.15; l
 .product-footnotes { background: #1d1d1f; color: rgba(255,255,255,.56); font-size: 12px; line-height: 1.3333733333; font-weight: 400; letter-spacing: -.01em; padding: 17px 22px 24px; }
 .product-footnotes ol { max-width: 980px; margin: 0 auto; padding-left: 16px; }
 .product-footnotes li { padding-bottom: 9.6px; scroll-margin-top: 76px; }
+.product-footnotes .trademark-notice { max-width: 980px; margin: 8px auto 0; }
 
 .steps-images { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .steps-rail.is-transitioning { scroll-snap-type: none; }
