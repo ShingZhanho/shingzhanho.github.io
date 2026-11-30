@@ -269,7 +269,7 @@ reducedMotion.addEventListener('change', () => { cancelTransition(); setPlaying(
 syncStep();
 setPlaying(!reducedMotion.matches);
 
-document.querySelector('.footnote-back').addEventListener('click', event => {
+document.querySelector('.footnote-back[href="#footnote-2-ref"]').addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   elapsed = 0;
@@ -279,8 +279,8 @@ document.querySelector('.footnote-back').addEventListener('click', event => {
   activeStep = 3;
   syncStep();
   document.querySelector('.steps-gallery').scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-  document.querySelector('#footnote-1-ref').focus({ preventScroll: true });
-  history.replaceState(null, '', '#footnote-1-ref');
+  document.querySelector('#footnote-2-ref').focus({ preventScroll: true });
+  history.replaceState(null, '', '#footnote-2-ref');
 });
 
 document.querySelectorAll('.faq-item').forEach(item => {

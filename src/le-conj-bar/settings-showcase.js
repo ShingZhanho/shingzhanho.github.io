@@ -273,11 +273,11 @@
     window.scrollTo({ top: destination, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
   // Footnote return links reveal the Languages card before restoring focus.
-  document.querySelectorAll('.footnote-back[href="#footnote-2-ref"], .footnote-back[href="#footnote-3-ref"]').forEach(link => {
+  document.querySelectorAll('.footnote-back[href="#footnote-3-ref"], .footnote-back[href="#footnote-4-ref"]').forEach(link => {
     link.addEventListener('click', async event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const index = items.findIndex(item => item.querySelector('#footnote-2-ref'));
+      const index = items.findIndex(item => item.querySelector('#footnote-3-ref'));
       if (index < 0) return;
       try { await pages[index].decode(); } catch { return; }
       ++generation;
