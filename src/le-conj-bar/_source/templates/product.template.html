@@ -24,11 +24,11 @@
   <link rel="canonical" href="https://jacobshing.com{{#str common::path.localized suffix=""}}">
   <link rel="alternate" hreflang="x-default" href="https://jacobshing.com/le-conj-bar/">
   <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/le-conj-bar/product.css?v=entrance-14">
+  <link rel="stylesheet" href="/le-conj-bar/product.css?v=entrance-15">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="/le-conj-bar/product.js?v=18" defer></script>
+  <script src="/le-conj-bar/product.js?v=19" defer></script>
   <script src="/le-conj-bar/controls-entrance.js?v=1" defer></script>
-  <script src="/le-conj-bar/settings-showcase.js?v=2" defer></script>
+  <script src="/le-conj-bar/settings-showcase.js?v=3" defer></script>
   <link rel="stylesheet" href="/le-conj-bar/navigation.css">
   <script src="/le-conj-bar/navigation.js?v=2" defer></script>
 </head>
@@ -60,13 +60,13 @@
         <img class="app-icon" src="/le-conj-bar/assets/icon-light.png" alt="" width="80" height="80">
         <h1 id="product-name">Le Conj Bar</h1>
         <p class="slogan">{{#str product::hero.slogan.firstLine}}<br>{{#str product::hero.slogan.secondLine}}</p>
-        <p class="hero-description">{{#str product::hero.description}}</p>
+        <p class="hero-description">{{#str product::hero.description.beforeNote}}<sup class="footnote"><a id="footnote-1-ref" href="#footnote-1" aria-label="{{#str common::footnote.reference number=1}}">1</a></sup>{{#str product::hero.description.afterNote}}</p>
       </div>
     </section>
     <section class="preorder" id="get" aria-labelledby="preorder-title">
       <div class="preorder-copy">
         <h2 id="preorder-title">{{#str product::preorder.heading}}</h2>
-        <p>{{#str product::preorder.offer}}<sup class="footnote"><a id="footnote-1-ref" href="#footnote-1" aria-label="{{#str common::footnote.reference number=1}}">1</a></sup>{{#str product::preorder.installation}}</p>
+        <p>{{#str product::preorder.offer}}<sup class="footnote"><a id="footnote-2-ref" href="#footnote-2" aria-label="{{#str common::footnote.reference number=2}}">2</a></sup>{{#str product::preorder.installation}}</p>
         <a class="preorder-badge" href="#" aria-label="{{#str product::preorder.link}}"><img src="{{#str common::path.localizedAsset suffix="pre-order-mac-app-store.svg"}}{{#if localeIsOneOf("en-GB")}}?v=2{{#endif}}" alt="{{#str product::preorder.badge}}"></a>
         <p class="preorder-requirement">{{#str product::preorder.requirement}}<br>{{#str product::preorder.releaseDate date=formatDate($releaseDate, "yMMMMd")}}</p>
       </div>
