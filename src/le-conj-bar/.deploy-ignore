@@ -1,2 +1,3 @@
-# Source-only template engine; not wired into deployment.
+# Build inputs stay in the repository, never in the public Pages artifact.
 /_engine/
+/_source/

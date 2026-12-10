@@ -4,8 +4,10 @@ import SiteEngine
 struct Configuration: Decodable {
     struct LocaleConfiguration: Decodable { let path: String; let formatLocale: String }
     struct Page: Decodable { let template: String; let path: String }
+    struct SharedPage: Decodable { let template: String; let path: String; let locale: String }
     let locales: [String: LocaleConfiguration]
     let pages: [Page]
+    let sharedPages: [SharedPage]?
 }
 
 do {
@@ -18,14 +20,22 @@ do {
     let config = try JSONDecoder().decode(Configuration.self, from: Data(contentsOf: source.appendingPathComponent("site.json")))
     let engine = try Engine(sourceDirectory: source, locales: config.locales.mapValues(\.formatLocale))
     var rendered: [String: String] = [:]
+    func add(template: String, path: String, locale: String) throws {
+        guard !path.hasPrefix("/"), !path.split(separator: "/").contains(".."),
+              !path.split(separator: "/").contains("."), path.hasSuffix(".html"),
+              !path.contains("//"), rendered[path] == nil else {
+            throw NSError(domain: "Invalid or duplicate output route: \(path)", code: 1)
+        }
+        rendered[path] = try engine.render(template: template, locale: locale)
+    }
     for locale in config.locales.keys.sorted() {
         for page in config.pages {
             let path = config.locales[locale]!.path + "/" + page.path
-            guard !path.hasPrefix("/"), !path.split(separator: "/").contains(".."), rendered[path] == nil else {
-                throw NSError(domain: "Invalid or duplicate output route: \(path)", code: 1)
-            }
-            rendered[path] = try engine.render(template: page.template, locale: locale)
+            try add(template: page.template, path: path, locale: locale)
         }
+    }
+    for page in config.sharedPages ?? [] {
+        try add(template: page.template, path: page.path, locale: page.locale)
     }
     guard !FileManager.default.fileExists(atPath: output.path) else {
         throw NSError(domain: "Output already exists; choose a new directory: \(output.path)", code: 1)

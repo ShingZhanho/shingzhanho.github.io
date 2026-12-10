@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="{{#str common::document.language}}">
+<head>
+  {{#include "./partials/head.template.html"}}
+  <title>{{#str product::meta.title}}</title>
+  <meta name="description" content="{{#str product::meta.description}}">
+  <link rel="canonical" href="https://jacobshing.com{{#str common::path.localized suffix=""}}">
+  <link rel="alternate" hreflang="en-GB" href="https://jacobshing.com/le-conj-bar/en-gb/">
+  <link rel="alternate" hreflang="fr" href="https://jacobshing.com/le-conj-bar/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://jacobshing.com/le-conj-bar/">
+  <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/le-conj-bar/product.css?v=entrance-14">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/le-conj-bar/product.js?v=18" defer></script>
+  <script src="/le-conj-bar/controls-entrance.js?v=1" defer></script>
+  <script src="/le-conj-bar/settings-showcase.js?v=2" defer></script>
+  <link rel="stylesheet" href="/le-conj-bar/navigation.css">
+  <script src="/le-conj-bar/navigation.js?v=2" defer></script>
+</head>
+<body>
+  <header class="product-nav">
+    {{#include "./partials/menu-button.template.html"}}
+    <nav id="page-nav-links" class="nav-panel" aria-label="{{#str common::navigation.label}}">
+      <a href="#get">{{#str common::navigation.get}}</a>
+      <a href="{{#str common::path.localized suffix="privacy/"}}">{{#str common::navigation.privacy}}</a>
+      <a href="{{#str common::path.localized suffix="support/"}}">{{#str common::navigation.support}}</a>
+    </nav>
+  </header>
+  <nav class="floating-nav" aria-label="Le Conj Bar" aria-hidden="true" inert>
+    <div class="floating-nav-content">
+      <a class="floating-brand" href="#"><img src="/le-conj-bar/assets/icon-light.png" width="28" height="28" alt=""><span>Le Conj Bar</span></a>
+      <a class="floating-get" href="#get">{{#str common::navigation.get}}</a>
+    </div>
+  </nav>
+  <main>
+    <section class="opening" aria-labelledby="product-name">
+      <div class="opening-media">
+        <video class="opening-video" autoplay muted playsinline preload="auto" poster="/le-conj-bar/assets/opening-poster.png" aria-label="{{#str product::hero.video.description}}">
+          <source src="/le-conj-bar/assets/opening.mp4" type="video/mp4">
+        </video>
+        <img class="opening-still" src="/le-conj-bar/assets/opening-temps.jpg" width="1920" height="1080" alt="{{#str product::hero.still.description}}" hidden>
+        <button class="playback" type="button" aria-label="{{#str product::hero.replay}}" aria-hidden="true" disabled><span class="material-symbols-rounded" aria-hidden="true">replay</span></button>
+      </div>
+      <div class="introduction">
+        <img class="app-icon" src="/le-conj-bar/assets/icon-light.png" alt="" width="80" height="80">
+        <h1 id="product-name">Le Conj Bar</h1>
+        <p class="slogan">{{#str product::hero.slogan.firstLine}}<br>{{#str product::hero.slogan.secondLine}}</p>
+        <p class="hero-description">{{#str product::hero.description}}</p>
+      </div>
+    </section>
+    <section class="preorder" id="get" aria-labelledby="preorder-title">
+      <div class="preorder-copy">
+        <h2 id="preorder-title">{{#str product::preorder.heading}}</h2>
+        <p>{{#str product::preorder.offer}}<sup class="footnote"><a id="footnote-1-ref" href="#footnote-1" aria-label="{{#str common::footnote.reference number=1}}">1</a></sup>{{#str product::preorder.installation}}</p>
+        <a class="preorder-badge" href="#" aria-label="{{#str product::preorder.link}}"><img src="{{#str common::path.localized suffix="assets/pre-order-mac-app-store.svg"}}{{#if localeIsOneOf("en-GB")}}?v=2{{#endif}}" alt="{{#str product::preorder.badge}}"></a>
+        <p class="preorder-requirement">{{#str product::preorder.requirement}}<br>{{#str product::preorder.releaseDate date=formatDate($releaseDate, "yMMMMd")}}</p>
+      </div>
+      <img class="preorder-icon" src="/le-conj-bar/assets/icon-dark.png" alt="" width="280" height="280">
+    </section>
+    {{#include "./partials/product-steps.template.html"}}
+    {{#include "./partials/product-settings.template.html"}}
+    {{#include "./partials/product-faq.template.html"}}
+  </main>
+  {{#include "./partials/product-footnotes.template.html"}}
+  <footer class="page-footer" aria-label="{{#str common::footer.label}}">
+    <div class="page-footer-content">
+      <nav class="footer-breadcrumb" aria-label="{{#str common::navigation.breadcrumb}}">
+        <span class="footer-chevron" aria-hidden="true">expand_more</span><span aria-current="page">Le Conj Bar</span>
+      </nav>
+      <div class="footer-bottom">
+        <p class="footer-copyright">{{#str common::footer.copyright year=$copyrightYear}}</p>
+        <nav class="footer-links" aria-label="{{#str common::footer.navigation}}">
+          <a href="{{#str common::path.localized suffix="privacy/"}}">{{#str common::navigation.privacy}}</a>
+          <a href="{{#str common::path.localized suffix="support/"}}">{{#str common::navigation.support}}</a>
+        </nav>
+        <nav class="footer-languages" aria-label="{{#str common::navigation.language}}">
+          <a href="/le-conj-bar/en-gb/" lang="en-GB" hreflang="en-GB"{{#if localeIsOneOf("en-GB")}} aria-current="true"{{#endif}}>English (UK)</a>
+          <span aria-hidden="true">|</span>
+          <a href="/le-conj-bar/fr/" lang="fr" hreflang="fr"{{#if localeIsOneOf("fr")}} aria-current="true"{{#endif}}>Français</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

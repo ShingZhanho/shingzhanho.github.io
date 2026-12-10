@@ -117,11 +117,7 @@
   function arrangeControls() {
     const parent = mobile.matches ? track : copy;
     if (capsuleStack.parentElement !== parent) parent.append(capsuleStack);
-    arrows.forEach(button => {
-      const previous = button.dataset.settingsDirection === '-1';
-      const french = document.documentElement.lang.startsWith('fr');
-      button.setAttribute('aria-label', french ? (previous ? 'Page de réglages précédente' : 'Page de réglages suivante') : (previous ? 'Previous settings page' : 'Next settings page'));
-    });
+    // Labels come from the generated template; moving controls preserves them.
   }
   function showCapsule(index, settled) {
     capsuleStack.classList.toggle('has-expanded', settled);

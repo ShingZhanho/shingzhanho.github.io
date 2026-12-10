@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Generate Le Conj Bar's pages inside the deployment staging copy only."""
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+product = Path(__file__).resolve().parent
+root_value = os.environ.get('DEPLOY_ROOT')
+if not root_value:
+    raise SystemExit('Use tools/prepare-deploy.py to build a staging copy')
+root = Path(root_value).resolve()
+if (root / '.git').exists() or product != root / 'src/le-conj-bar':
+    raise SystemExit('Refusing to generate outside a deployment staging copy')
+
+with tempfile.TemporaryDirectory(prefix='le-conj-bar-build-') as temp:
+    scratch = Path(temp) / 'swift'
+    output = Path(temp) / 'pages'
+    package = product / '_engine'
+    command = ['swift', 'build', '--package-path', str(package),
+               '--scratch-path', str(scratch), '-c', 'release']
+    subprocess.run(command, check=True)
+    bin_path = subprocess.check_output(command + ['--show-bin-path'], text=True).strip()
+    subprocess.run([str(Path(bin_path) / 'sitegen'), '--source', str(product / '_source'),
+                    '--output', str(output)], check=True)
+    for source in output.rglob('*.html'):
+        target = product / source.relative_to(output)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{#str common::document.language}}">
+<head>
+  {{#include "./partials/head.template.html"}}
+  <title>{{#str privacy::title}}</title>
+  <link rel="canonical" href="https://jacobshing.com{{#str common::path.localized suffix="privacy/"}}">
+  <link rel="alternate" hreflang="en-GB" href="https://jacobshing.com/le-conj-bar/en-gb/privacy/">
+  <link rel="alternate" hreflang="fr" href="https://jacobshing.com/le-conj-bar/fr/privacy/">
+  {{#include "./partials/information-assets.template.html"}}
+</head>
+<body>
+  <header class="product-nav"><div class="product-nav-content">
+    <a class="brand" href="{{#str common::path.localized suffix=""}}"><img src="/le-conj-bar/assets/icon-light.png" alt="" width="28" height="28"><span>Le Conj Bar</span></a>
+    {{#include "./partials/menu-button.template.html"}}
+    <nav id="page-nav-links" class="nav-panel" aria-label="{{#str common::navigation.label}}">
+      <a href="{{#str common::path.localized suffix=""}}">{{#str common::navigation.product}}</a>
+      <a href="{{#str common::path.localized suffix="privacy/"}}" aria-current="page">{{#str common::navigation.privacy}}</a>
+      <a href="{{#str common::path.localized suffix="support/"}}">{{#str common::navigation.support}}</a>
+    </nav>
+  </div></header>
+  <nav class="floating-nav" aria-label="{{#str common::navigation.privacy}}" aria-hidden="true" inert><div class="floating-nav-content">
+    <span class="floating-title">{{#str common::navigation.privacy}}</span>
+    {{#include "./partials/floating-menu-button.template.html"}}
+    <div class="floating-links nav-panel" id="floating-nav-links">
+      <a href="{{#str common::path.localized suffix=""}}">{{#str common::navigation.product}}</a>
+      <a href="{{#str common::path.localized suffix="support/"}}">{{#str common::navigation.support}}</a>
+    </div>
+  </div></nav>
+  <main><section>
+    <div class="page-heading"><h1>{{#str privacy::title}}</h1><p>{{#str privacy::updated date=formatDate($privacyUpdatedDate, "yMMMMd")}}</p></div>
+    <div class="page-copy">
+      <p>{{#str privacy::introduction}}</p>
+      <h2>{{#str privacy::processing.heading}}</h2>
+      <p>{{#str privacy::processing.local}}</p>
+      <p>{{#str privacy::processing.preferences}}</p>
+      <h2>{{#str privacy::permission.heading}}</h2>
+      <p>{{#str privacy::permission.pasting}}</p>
+      <p>{{#str privacy::permission.clipboard}}</p>
+      <p>{{#str privacy::permission.revoke}}</p>
+      <h2>3. {{#str common::verification.heading}}</h2>
+      <p>{{#str privacy::verification.beforeLink}}<a href="https://www.apple.com/legal/privacy/">{{#str privacy::verification.link}}</a>.</p>
+      <h2>{{#str privacy::support.heading}}</h2>
+      <p>{{#str privacy::support.description}}</p>
+      <h2>{{#str privacy::hosting.heading}}</h2>
+      <p>{{#str privacy::hosting.beforeLink}}<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">{{#str privacy::hosting.link}}</a>.</p>
+      <h2>{{#str privacy::changes.heading}}</h2>
+      <p>{{#str privacy::changes.description}}</p>
+      <p>{{#str privacy::contact.beforeLink}}<a href="mailto:support@jacobshing.com">support@jacobshing.com</a>.</p>
+    </div>
+  </section></main>
+  <footer><div class="footer-content">
+    <p class="trademark-notice">{{#str privacy::footer.trademarks}}</p>
+    <nav class="breadcrumb" aria-label="{{#str common::navigation.breadcrumb}}">
+      <span class="breadcrumb-chevron" aria-hidden="true">expand_more</span><a href="{{#str common::path.localized suffix=""}}">Le Conj Bar</a><span class="breadcrumb-chevron" aria-hidden="true">expand_more</span><span aria-current="page">{{#str common::navigation.privacy}}</span>
+    </nav>
+    <div class="footer-bottom">
+      <p>{{#str common::footer.copyright year=$copyrightYear}}</p>
+      <a href="{{#str common::path.localized suffix="support/"}}">{{#str common::navigation.support}}</a>
+      <nav class="languages" aria-label="{{#str common::navigation.language}}">
+        <a href="/le-conj-bar/en-gb/privacy/" lang="en-GB"{{#if localeIsOneOf("en-GB")}} aria-current="true"{{#endif}}>English (UK)</a><span aria-hidden="true">|</span><a href="/le-conj-bar/fr/privacy/" lang="fr"{{#if localeIsOneOf("fr")}} aria-current="true"{{#endif}}>Français</a>
+      </nav>
+    </div>
+  </div></footer>
+</body>
+</html>

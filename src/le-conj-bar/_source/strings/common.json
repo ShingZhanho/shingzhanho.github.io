@@ -1,0 +1,20 @@
+{
+  "document.language": {"en-GB": "en-GB", "fr": "fr"},
+  "path.localized": {"en-GB": "/le-conj-bar/en-gb/{suffix}", "fr": "/le-conj-bar/fr/{suffix}"},
+  "navigation.openMenu": {"en-GB": "Open menu", "fr": "Ouvrir le menu"},
+  "navigation.closeMenu": {"en-GB": "Close menu", "fr": "Fermer le menu"},
+  "navigation.product": {"en-GB": "Product Info", "fr": "Présentation"},
+  "navigation.privacy": {"en-GB": "Privacy Policy", "fr": "Politique de confidentialité"},
+  "navigation.support": {"en-GB": "Support", "fr": "Assistance"},
+  "navigation.get": {"en-GB": "Get", "fr": "Obtenir"},
+  "navigation.label": {"en-GB": "Product navigation", "fr": "Navigation du produit"},
+  "navigation.breadcrumb": {"en-GB": "Breadcrumb", "fr": "Fil d’Ariane"},
+  "navigation.language": {"en-GB": "Language", "fr": "Langue"},
+  "footer.label": {"en-GB": "Page footer", "fr": "Pied de page"},
+  "footer.navigation": {"en-GB": "Footer navigation", "fr": "Navigation de pied de page"},
+  "footer.copyright": {"en-GB": "Copyright © {year} Jacob Shing. All rights reserved.", "fr": "Copyright © {year} Jacob Shing. Tous droits réservés."},
+  "footnote.reference": {"en-GB": "Footnote {number}", "fr": "Note {number}"},
+  "footnote.return": {"en-GB": "Back to footnote {number} reference", "fr": "Revenir à l’appel de note {number}"},
+  "footnote.section": {"en-GB": "Footnotes", "fr": "Notes"},
+  "verification.heading": {"en-GB": "App Store verification", "fr": "Vérification de l’App Store"}
+}

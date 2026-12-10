@@ -1,0 +1,54 @@
+<section class="customisability" id="customisability" aria-labelledby="customisability-title">
+  <div class="customisability-content">
+    <div class="customisability-copy">
+      <header class="customisability-heading">
+        <p class="customisability-eyebrow">{{#str product::customisation.eyebrow}}</p>
+        <h2 id="customisability-title">{{#str product::customisation.heading.firstLine}}<br>{{#str product::customisation.heading.secondLine}}</h2>
+      </header>
+      <nav class="settings-capsules" aria-label="{{#str product::settings.navigation}}">
+        <div class="settings-capsule-item" data-capsule="0">
+          <button class="settings-capsule" type="button" data-settings-page="0" aria-expanded="false" aria-controls="settings-detail-0"><span class="settings-capsule-icon" aria-hidden="true">add_circle</span><span>{{#str product::settings.inputSources.title}}</span></button>
+          <div class="settings-capsule-detail" id="settings-detail-0" inert><p>{{#str product::settings.inputSources.description}}</p></div>
+        </div>
+        <div class="settings-capsule-item" data-capsule="1">
+          <button class="settings-capsule" type="button" data-settings-page="1" aria-expanded="false" aria-controls="settings-detail-1"><span class="settings-capsule-icon" aria-hidden="true">add_circle</span><span>{{#str product::settings.keyboard.title}}</span></button>
+          <div class="settings-capsule-detail" id="settings-detail-1" inert><p>{{#str product::settings.keyboard.description}}</p></div>
+        </div>
+        <div class="settings-capsule-item" data-capsule="2">
+          <button class="settings-capsule" type="button" data-settings-page="2" aria-expanded="false" aria-controls="settings-detail-2"><span class="settings-capsule-icon" aria-hidden="true">add_circle</span><span>{{#str product::settings.languages.title}}</span></button>
+          <div class="settings-capsule-detail" id="settings-detail-2" inert><p>{{#str product::settings.languages.description}}<sup class="footnote"><a id="footnote-3-ref" href="#footnote-3" aria-label="{{#str common::footnote.reference number=3}}">3</a>,<a id="footnote-4-ref" href="#footnote-4" aria-label="{{#str common::footnote.reference number=4}}">4</a></sup>.</p></div>
+        </div>
+        <div class="settings-capsule-item" data-capsule="3">
+          <button class="settings-capsule" type="button" data-settings-page="3" aria-expanded="false" aria-controls="settings-detail-3"><span class="settings-capsule-icon" aria-hidden="true">add_circle</span><span>{{#str product::settings.appearance.title}}</span></button>
+          <div class="settings-capsule-detail" id="settings-detail-3" inert><p>{{#str product::settings.appearance.description}}</p></div>
+        </div>
+        <div class="settings-capsule-item" data-capsule="4">
+          <button class="settings-capsule" type="button" data-settings-page="4" aria-expanded="false" aria-controls="settings-detail-4"><span class="settings-capsule-icon" aria-hidden="true">add_circle</span><span>{{#str product::settings.tenseCodes.title}}</span></button>
+          <div class="settings-capsule-detail" id="settings-detail-4" inert><p>{{#str product::settings.tenseCodes.description}}</p></div>
+        </div>
+        <div class="settings-capsule-item" data-capsule="5">
+          <button class="settings-capsule" type="button" data-settings-page="5" aria-expanded="false" aria-controls="settings-detail-5"><span class="settings-capsule-icon" aria-hidden="true">add_circle</span><span>{{#str product::settings.pronouns.title}}</span></button>
+          <div class="settings-capsule-detail" id="settings-detail-5" inert><p>{{#str product::settings.pronouns.description}}</p></div>
+        </div>
+        <div class="settings-capsule-arrows"><button type="button" data-settings-direction="-1" aria-label="{{#str product::settings.previous}}"><span aria-hidden="true">expand_more</span></button><button type="button" data-settings-direction="1" aria-label="{{#str product::settings.next}}"><span aria-hidden="true">expand_more</span></button></div>
+      </nav>
+    </div>
+    <div class="customisability-track"><div class="customisability-preview">
+      <picture>
+        <source data-hdr-source media="not all" srcset="/le-conj-bar/assets/customisability-hdr.png" type="image/png">
+        <img src="/le-conj-bar/assets/customisability-sdr.png" width="1600" height="1200" alt="" loading="lazy" decoding="async">
+      </picture>
+      <div class="settings-window" style="{{#if localeIsOneOf("fr")}}--settings-width:709px;--settings-ratio:1.18166667{{#else}}--settings-width:720px;--settings-ratio:1.20000000{{#endif}}">
+        <div class="settings-window-blur" aria-hidden="true"></div>
+        <div class="settings-pages">
+          <img class="settings-page is-active" src="{{#str common::path.localized suffix="assets/settings/general.png"}}" width="{{#if localeIsOneOf("fr")}}1418{{#else}}1440{{#endif}}" height="1200" alt="{{#str product::settings.general}}" aria-hidden="false" decoding="async" loading="lazy">
+          <img class="settings-page" src="{{#str common::path.localized suffix="assets/settings/keyboard.png"}}" width="{{#if localeIsOneOf("fr")}}1418{{#else}}1440{{#endif}}" height="1200" alt="{{#str product::settings.keyboard.title}}" aria-hidden="true" decoding="async" loading="lazy">
+          <img class="settings-page" src="/le-conj-bar/assets/settings/languages.png" width="1490" height="1200" alt="{{#str product::settings.languages.image}}" aria-hidden="true" decoding="async" loading="lazy">
+          <img class="settings-page" src="{{#str common::path.localized suffix="assets/settings/appearance.png"}}" width="{{#if localeIsOneOf("fr")}}1418{{#else}}1440{{#endif}}" height="1200" alt="{{#str product::settings.appearance.title}}" aria-hidden="true" decoding="async" loading="lazy">
+          <img class="settings-page" src="{{#str common::path.localized suffix="assets/settings/tense-codes.png"}}" width="{{#if localeIsOneOf("fr")}}1418{{#else}}1440{{#endif}}" height="1200" alt="{{#str product::settings.tenseCodes.title}}" aria-hidden="true" decoding="async" loading="lazy">
+          <img class="settings-page" src="{{#str common::path.localized suffix="assets/settings/pronoun.png"}}" width="{{#if localeIsOneOf("fr")}}1418{{#else}}1440{{#endif}}" height="1200" alt="{{#str product::settings.pronouns.title}}" aria-hidden="true" decoding="async" loading="lazy">
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>

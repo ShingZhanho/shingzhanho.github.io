@@ -1,0 +1,15 @@
+{
+  "title": {"en-GB": "Le Conj Bar — Support", "fr": "Le Conj Bar — Assistance"},
+  "contact.heading": {"en-GB": "Contact", "fr": "Contact"},
+  "contact.beforeLink": {"en-GB": "For assistance with Le Conj Bar, email ", "fr": "Pour obtenir de l’aide concernant Le Conj Bar, écrivez à "},
+  "report.heading": {"en-GB": "Reporting a problem", "fr": "Signaler un problème"},
+  "report.description": {"en-GB": "Include your macOS version, the app version shown in Settings → About, the steps that led to the problem, and what happened. If you attach a screenshot, remove any personal information first.", "fr": "Indiquez votre version de macOS, la version de l’application affichée dans Réglages → À propos, les étapes ayant mené au problème et le résultat observé. Si vous joignez une capture d’écran, masquez d’abord les informations personnelles."},
+  "pasting.heading": {"en-GB": "Pasting into another application", "fr": "Coller dans une autre application"},
+  "pasting.description": {"en-GB": "Check that Le Conj Bar is enabled in System Settings → Privacy & Security → Accessibility. Quit and reopen the app after changing the permission.", "fr": "Vérifiez que Le Conj Bar est activé dans Réglages Système → Confidentialité et sécurité → Accessibilité. Quittez puis rouvrez l’application après avoir modifié l’autorisation."},
+  "verification.description": {"en-GB": "If verification fails, connect to the internet and select Verify Purchase. Use the Apple Account with which you obtained the app. TestFlight builds should be installed through TestFlight.", "fr": "Si la vérification échoue, connectez-vous à Internet et sélectionnez Vérifier l’achat. Utilisez le compte Apple avec lequel vous avez obtenu l’application. Les versions TestFlight doivent être installées via TestFlight."},
+  "privacy.heading": {"en-GB": "Privacy", "fr": "Confidentialité"},
+  "privacy.beforeLink": {"en-GB": "See the ", "fr": "Consultez la "},
+  "privacy.link": {"en-GB": "privacy policy", "fr": "politique de confidentialité"},
+  "privacy.afterLink": {"en-GB": " for information about local processing, permissions and support correspondence.", "fr": " pour en savoir plus sur le traitement local, les autorisations et la correspondance avec l’assistance."},
+  "footer.trademarks": {"en-GB": "Apple, macOS and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.", "fr": "Apple, macOS et TestFlight sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays. App Store est une marque de service d’Apple Inc."}
+}

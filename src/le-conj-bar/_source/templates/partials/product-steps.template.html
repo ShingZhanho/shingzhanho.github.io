@@ -1,0 +1,29 @@
+<section class="steps" aria-labelledby="steps-title">
+  <h2 id="steps-title">{{#str product::steps.heading}}</h2>
+  <div class="steps-gallery" role="region" aria-roledescription="{{#str product::steps.carouselRole}}" aria-label="{{#str product::steps.gallery}}">
+    <div class="steps-images" aria-hidden="true">
+      <div class="step-stationary"><img class="step-image" src="/le-conj-bar/assets/steps/activate.png" width="1920" height="304" alt="" loading="lazy"></div>
+      <div class="step-stationary"><img class="step-image" src="/le-conj-bar/assets/steps/verb.png" width="1920" height="304" alt="" loading="lazy"></div>
+      <div class="step-stationary"><img class="step-image" src="/le-conj-bar/assets/steps/tense.png" width="1920" height="304" alt="" loading="lazy"></div>
+      <div class="step-stationary"><img class="step-image" src="/le-conj-bar/assets/steps/pronoun.png" width="1920" height="304" alt="" loading="lazy"></div>
+      <div class="step-stationary"><img class="step-image" src="/le-conj-bar/assets/steps/result.png" width="1920" height="304" alt="" loading="lazy"></div>
+    </div>
+    <div class="steps-rail" tabindex="0" aria-label="{{#str product::steps.instructions}}">
+      <article class="step-card" id="step-1" role="group" aria-roledescription="{{#str product::steps.slideRole}}" aria-label="{{#str product::steps.position number=1 total=5 title=str("product::steps.activate.title")}}"><p class="step-copy"><strong>{{#str product::steps.activate.title}}</strong> {{#str product::steps.activate.description}}</p><span class="visually-hidden">{{#str product::steps.activate.image}}</span></article>
+      <article class="step-card" id="step-2" role="group" aria-roledescription="{{#str product::steps.slideRole}}" aria-label="{{#str product::steps.position number=2 total=5 title=str("product::steps.verb.title")}}"><p class="step-copy"><strong>{{#str product::steps.verb.title}}</strong> {{#str product::steps.verb.description}}</p><span class="visually-hidden">{{#str product::steps.verb.image}}</span></article>
+      <article class="step-card" id="step-3" role="group" aria-roledescription="{{#str product::steps.slideRole}}" aria-label="{{#str product::steps.position number=3 total=5 title=str("product::steps.tense.title")}}"><p class="step-copy"><strong>{{#str product::steps.tense.title}}</strong> {{#str product::steps.tense.description}}</p><span class="visually-hidden">{{#str product::steps.tense.image}}</span></article>
+      <article class="step-card" id="step-4" role="group" aria-roledescription="{{#str product::steps.slideRole}}" aria-label="{{#str product::steps.position number=4 total=5 title=str("product::steps.pronoun.title")}}"><p class="step-copy"><strong>{{#str product::steps.pronoun.title}}<sup class="footnote"><a id="footnote-2-ref" href="#footnote-2" aria-label="{{#str common::footnote.reference number=2}}">2</a></sup></strong> {{#str product::steps.pronoun.description}}</p><span class="visually-hidden">{{#str product::steps.pronoun.image}}</span></article>
+      <article class="step-card" id="step-5" role="group" aria-roledescription="{{#str product::steps.slideRole}}" aria-label="{{#str product::steps.position number=5 total=5 title=str("product::steps.result.title")}}"><p class="step-copy"><strong>{{#str product::steps.result.title}}</strong> {{#str product::steps.result.description}}</p><span class="visually-hidden">{{#str product::steps.result.image}}</span></article>
+    </div>
+  </div>
+  <div class="steps-controls-track"><div class="steps-control-dock">
+    <nav class="steps-controls" aria-label="{{#str product::steps.navigation}}">
+      <button type="button" aria-label="{{#str product::steps.activate.title}}" aria-controls="step-1" aria-current="true"><span></span></button>
+      <button type="button" aria-label="{{#str product::steps.verb.title}}" aria-controls="step-2" aria-current="false"><span></span></button>
+      <button type="button" aria-label="{{#str product::steps.tense.title}}" aria-controls="step-3" aria-current="false"><span></span></button>
+      <button type="button" aria-label="{{#str product::steps.pronoun.title}}" aria-controls="step-4" aria-current="false"><span></span></button>
+      <button type="button" aria-label="{{#str product::steps.result.title}}" aria-controls="step-5" aria-current="false"><span></span></button>
+    </nav>
+    <button class="steps-playback" type="button" aria-label="{{#str product::steps.play}}" data-play-label="{{#str product::steps.play}}" data-pause-label="{{#str product::steps.pause}}"><span class="gallery-symbol" aria-hidden="true">play_arrow</span></button>
+  </div></div>
+</section>

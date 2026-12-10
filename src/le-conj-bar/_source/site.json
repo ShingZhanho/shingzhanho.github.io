@@ -1,0 +1,14 @@
+{
+  "locales": {
+    "en-GB": {"path": "en-gb", "formatLocale": "en_GB"},
+    "fr": {"path": "fr", "formatLocale": "fr_FR"}
+  },
+  "pages": [
+    {"template": "product.template.html", "path": "index.html"},
+    {"template": "support.template.html", "path": "support/index.html"},
+    {"template": "privacy.template.html", "path": "privacy/index.html"}
+  ],
+  "sharedPages": [
+    {"template": "index.template.html", "path": "index.html", "locale": "en-GB"}
+  ]
+}

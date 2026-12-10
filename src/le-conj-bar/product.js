@@ -217,7 +217,7 @@ function scheduleAdvance() {
 
 function setPlaying(value) {
   playing = value;
-  slideshowButton.setAttribute('aria-label', document.documentElement.lang === 'fr' ? (value ? 'Mettre le diaporama en pause' : 'Lancer le diaporama') : (value ? 'Pause slideshow' : 'Play slideshow'));
+  slideshowButton.setAttribute('aria-label', value ? slideshowButton.dataset.pauseLabel : slideshowButton.dataset.playLabel);
   slideshowButton.querySelector('.gallery-symbol').textContent = value ? 'pause' : 'play_arrow';
   scheduleAdvance();
 }

@@ -6,8 +6,7 @@ const menuButtons = [...document.querySelectorAll('.nav-toggle')];
 function setMenu(button, open) {
   const panel = document.getElementById(button.getAttribute('aria-controls'));
   button.setAttribute('aria-expanded', String(open));
-  const french = document.documentElement.lang === 'fr';
-  button.setAttribute('aria-label', french ? (open ? 'Fermer le menu' : 'Ouvrir le menu') : (open ? 'Close menu' : 'Open menu'));
+  button.setAttribute('aria-label', open ? button.dataset.closeLabel : button.dataset.openLabel);
   panel.inert = compactNavigation.matches && !open;
   if (button.closest('.product-nav')) {
     const expanded = compactNavigation.matches && open;

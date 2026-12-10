@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{#str common::document.language}}">
+<head>
+  {{#include "./partials/head.template.html"}}
+  <title>{{#str support::title}}</title>
+  <link rel="canonical" href="https://jacobshing.com{{#str common::path.localized suffix="support/"}}">
+  <link rel="alternate" hreflang="en-GB" href="https://jacobshing.com/le-conj-bar/en-gb/support/">
+  <link rel="alternate" hreflang="fr" href="https://jacobshing.com/le-conj-bar/fr/support/">
+  {{#include "./partials/information-assets.template.html"}}
+</head>
+<body>
+  <header class="product-nav"><div class="product-nav-content">
+    <a class="brand" href="{{#str common::path.localized suffix=""}}"><img src="/le-conj-bar/assets/icon-light.png" alt="" width="28" height="28"><span>Le Conj Bar</span></a>
+    {{#include "./partials/menu-button.template.html"}}
+    <nav id="page-nav-links" class="nav-panel" aria-label="{{#str common::navigation.label}}">
+      <a href="{{#str common::path.localized suffix=""}}">{{#str common::navigation.product}}</a>
+      <a href="{{#str common::path.localized suffix="privacy/"}}">{{#str common::navigation.privacy}}</a>
+      <a href="{{#str common::path.localized suffix="support/"}}" aria-current="page">{{#str common::navigation.support}}</a>
+    </nav>
+  </div></header>
+  <nav class="floating-nav" aria-label="{{#str common::navigation.support}}" aria-hidden="true" inert><div class="floating-nav-content">
+    <span class="floating-title">{{#str common::navigation.support}}</span>
+    {{#include "./partials/floating-menu-button.template.html"}}
+    <div class="floating-links nav-panel" id="floating-nav-links">
+      <a href="{{#str common::path.localized suffix=""}}">{{#str common::navigation.product}}</a>
+      <a href="{{#str common::path.localized suffix="privacy/"}}">{{#str common::navigation.privacy}}</a>
+    </div>
+  </div></nav>
+  <main><section>
+    <div class="page-heading"><h1>{{#str support::title}}</h1></div>
+    <div class="page-copy">
+      <h2>{{#str support::contact.heading}}</h2>
+      <p>{{#str support::contact.beforeLink}}<a href="mailto:support@jacobshing.com">support@jacobshing.com</a>.</p>
+      <h2>{{#str support::report.heading}}</h2>
+      <p>{{#str support::report.description}}</p>
+      <h2>{{#str support::pasting.heading}}</h2>
+      <p>{{#str support::pasting.description}}</p>
+      <h2>{{#str common::verification.heading}}</h2>
+      <p>{{#str support::verification.description}}</p>
+      <h2>{{#str support::privacy.heading}}</h2>
+      <p>{{#str support::privacy.beforeLink}}<a href="{{#str common::path.localized suffix="privacy/"}}">{{#str support::privacy.link}}</a>{{#str support::privacy.afterLink}}</p>
+    </div>
+  </section></main>
+  <footer><div class="footer-content">
+    <p class="trademark-notice">{{#str support::footer.trademarks}}</p>
+    <nav class="breadcrumb" aria-label="{{#str common::navigation.breadcrumb}}">
+      <span class="breadcrumb-chevron" aria-hidden="true">expand_more</span><a href="{{#str common::path.localized suffix=""}}">Le Conj Bar</a><span class="breadcrumb-chevron" aria-hidden="true">expand_more</span><span aria-current="page">{{#str common::navigation.support}}</span>
+    </nav>
+    <div class="footer-bottom">
+      <p>{{#str common::footer.copyright year=$copyrightYear}}</p>
+      <a href="{{#str common::path.localized suffix="privacy/"}}">{{#str common::navigation.privacy}}</a>
+      <nav class="languages" aria-label="{{#str common::navigation.language}}">
+        <a href="/le-conj-bar/en-gb/support/" lang="en-GB"{{#if localeIsOneOf("en-GB")}} aria-current="true"{{#endif}}>English (UK)</a><span aria-hidden="true">|</span><a href="/le-conj-bar/fr/support/" lang="fr"{{#if localeIsOneOf("fr")}} aria-current="true"{{#endif}}>Français</a>
+      </nav>
+    </div>
+  </div></footer>
+</body>
+</html>
