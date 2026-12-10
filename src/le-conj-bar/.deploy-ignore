@@ -1,0 +1,2 @@
+# Source-only template engine; not wired into deployment.
+/_engine/

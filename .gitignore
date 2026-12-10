@@ -10,3 +10,8 @@ src/le-conj-bar/media/*.png
 # Native application and animation source must stay outside this public repository.
 *.swift
 src/le-conj-bar/animation/
+
+# Standalone website template engine; unrelated native app source remains ignored.
+!src/le-conj-bar/_engine/Package.swift
+!src/le-conj-bar/_engine/Sources/**/*.swift
+src/le-conj-bar/_engine/.swiftpm/
