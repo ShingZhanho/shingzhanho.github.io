@@ -2,10 +2,25 @@
 <html lang="{{#str common::document.language}}">
 <head>
   {{#include "./partials/head.template.html"}}
+  <link rel="alternate" hreflang="de" href="https://jacobshing.com/le-conj-bar/de/privacy/">
+  <link rel="alternate" hreflang="el" href="https://jacobshing.com/le-conj-bar/el/privacy/">
+  <link rel="alternate" hreflang="en-GB" href="https://jacobshing.com/le-conj-bar/en-gb/privacy/">
+  <link rel="alternate" hreflang="es" href="https://jacobshing.com/le-conj-bar/es/privacy/">
+  <link rel="alternate" hreflang="fr" href="https://jacobshing.com/le-conj-bar/fr/privacy/">
+  <link rel="alternate" hreflang="it" href="https://jacobshing.com/le-conj-bar/it/privacy/">
+  <link rel="alternate" hreflang="ja" href="https://jacobshing.com/le-conj-bar/ja/privacy/">
+  <link rel="alternate" hreflang="ko" href="https://jacobshing.com/le-conj-bar/ko/privacy/">
+  <link rel="alternate" hreflang="pt-BR" href="https://jacobshing.com/le-conj-bar/pt-br/privacy/">
+  <link rel="alternate" hreflang="pt-PT" href="https://jacobshing.com/le-conj-bar/pt-pt/privacy/">
+  <link rel="alternate" hreflang="ro" href="https://jacobshing.com/le-conj-bar/ro/privacy/">
+  <link rel="alternate" hreflang="ru" href="https://jacobshing.com/le-conj-bar/ru/privacy/">
+  <link rel="alternate" hreflang="th" href="https://jacobshing.com/le-conj-bar/th/privacy/">
+  <link rel="alternate" hreflang="tr" href="https://jacobshing.com/le-conj-bar/tr/privacy/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://jacobshing.com/le-conj-bar/zh-hans/privacy/">
+  <link rel="alternate" hreflang="zh-HK" href="https://jacobshing.com/le-conj-bar/zh-hk/privacy/">
+  <link rel="alternate" hreflang="zh-TW" href="https://jacobshing.com/le-conj-bar/zh-tw/privacy/">
   <title>{{#str privacy::title}}</title>
   <link rel="canonical" href="https://jacobshing.com{{#str common::path.localized suffix="privacy/"}}">
-  <link rel="alternate" hreflang="en-GB" href="https://jacobshing.com/le-conj-bar/en-gb/privacy/">
-  <link rel="alternate" hreflang="fr" href="https://jacobshing.com/le-conj-bar/fr/privacy/">
   {{#include "./partials/information-assets.template.html"}}
 </head>
 <body>
@@ -27,6 +42,7 @@
     </div>
   </div></nav>
   <main><section>
+    {{#if localeIsOneOf("en-GB", "fr", "zh-Hans", "zh-HK", "zh-TW")}}
     <div class="page-heading"><h1>{{#str privacy::title}}</h1><p>{{#str privacy::updated date=formatDate($privacyUpdatedDate, "yMMMMd")}}</p></div>
     <div class="page-copy">
       <p>{{#str privacy::introduction}}</p>
@@ -37,7 +53,7 @@
       <p>{{#str privacy::permission.pasting}}</p>
       <p>{{#str privacy::permission.clipboard}}</p>
       <p>{{#str privacy::permission.revoke}}</p>
-      <h2>3. {{#str common::verification.heading}}</h2>
+      <h2>3. {{#str privacy::verification.heading}}</h2>
       <p>{{#str privacy::verification.beforeLink}}<a href="https://www.apple.com/legal/privacy/">{{#str privacy::verification.link}}</a>.</p>
       <h2>{{#str privacy::support.heading}}</h2>
       <p>{{#str privacy::support.description}}</p>
@@ -47,9 +63,16 @@
       <p>{{#str privacy::changes.description}}</p>
       <p>{{#str privacy::contact.beforeLink}}<a href="mailto:support@jacobshing.com">support@jacobshing.com</a>.</p>
     </div>
+    {{#else}}
+    <div class="page-heading"><h1>{{#str privacy::title}}</h1></div>
+    <div class="page-copy">
+      <p>{{#str privacy::unavailable.description}}</p>
+      <p><a href="/le-conj-bar/en-gb/privacy/" hreflang="en-GB">{{#str privacy::unavailable.link}}</a></p>
+    </div>
+    {{#endif}}
   </section></main>
   <footer><div class="footer-content">
-    <p class="trademark-notice">{{#str privacy::footer.trademarks}}</p>
+    {{#if localeIsOneOf("en-GB", "fr", "zh-Hans", "zh-HK", "zh-TW")}}<p class="trademark-notice">{{#str privacy::footer.trademarks}}</p>{{#endif}}
     <nav class="breadcrumb" aria-label="{{#str common::navigation.breadcrumb}}">
       <span class="breadcrumb-chevron" aria-hidden="true">expand_more</span><a href="{{#str common::path.localized suffix=""}}">Le Conj Bar</a><span class="breadcrumb-chevron" aria-hidden="true">expand_more</span><span aria-current="page">{{#str common::navigation.privacy}}</span>
     </nav>
@@ -57,7 +80,7 @@
       <p>{{#str common::footer.copyright year=$copyrightYear}}</p>
       <a href="{{#str common::path.localized suffix="support/"}}">{{#str common::navigation.support}}</a>
       <nav class="languages" aria-label="{{#str common::navigation.language}}">
-          <a href="{{#str common::path.localized suffix="languages/"}}?page=privacy" title="{{#str common::navigation.language}}">{{#if localeIsOneOf("fr")}}Français{{#else}}English (UK){{#endif}}</a>
+          <a href="{{#str common::path.localized suffix="languages/"}}?page=privacy" title="{{#str common::navigation.language}}">{{#str common::language.nativeName}}</a>
         </nav>
     </div>
   </div></footer>

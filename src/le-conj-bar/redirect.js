@@ -6,8 +6,17 @@
   const normalise = value => value.toLowerCase().replaceAll('_', '-');
   const match = preference => {
     const tag = normalise(preference);
-    return routes.find(link => normalise(link.dataset.languageRoute) === tag)
-      || routes.find(link => normalise(link.dataset.languageRoute).split('-')[0] === tag.split('-')[0]);
+    const exact = routes.find(link => normalise(link.dataset.languageRoute) === tag);
+    if (exact) return exact;
+    if (tag.split('-')[0] === 'zh') {
+      const parts = tag.split('-');
+      // Explicit script wins over region; generic Traditional defaults to Taiwan.
+      const chinese = parts.includes('hans') ? 'zh-hans'
+        : parts.includes('hk') || parts.includes('mo') ? 'zh-hk'
+        : parts.includes('hant') || parts.includes('tw') ? 'zh-tw' : 'zh-hans';
+      return routes.find(link => normalise(link.dataset.languageRoute) === chinese);
+    }
+    return routes.find(link => normalise(link.dataset.languageRoute).split('-')[0] === tag.split('-')[0]);
   };
   // Keep existing explicit language bookmarks working without persisting a
   // preference or overriding people who open a localized page directly.

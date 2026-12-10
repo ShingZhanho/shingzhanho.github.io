@@ -1,4 +1,4 @@
 {
-  "title": {"en-GB": "Le Conj Bar — Language", "fr": "Le Conj Bar — Langue"},
-  "heading": {"en-GB": "Choose your language", "fr": "Choisissez votre langue"}
+  "title": {"en-GB": "Le Conj Bar — Language", "fr": "Le Conj Bar — Langue", "zh-Hans": "Le Conj Bar — 语言", "zh-HK": "Le Conj Bar — 語言", "zh-TW": "Le Conj Bar — 語言", "de": "Le Conj Bar — Sprache", "el": "Le Conj Bar — Γλώσσα", "es": "Le Conj Bar — Idioma", "it": "Le Conj Bar — Lingua", "ja": "Le Conj Bar — 言語", "ko": "Le Conj Bar — 언어", "pt-BR": "Le Conj Bar — Idioma", "pt-PT": "Le Conj Bar — Idioma", "ro": "Le Conj Bar — Limbă", "ru": "Le Conj Bar — Язык", "th": "Le Conj Bar — ภาษา", "tr": "Le Conj Bar — Dil"},
+  "heading": {"en-GB": "Choose your language", "fr": "Choisissez votre langue", "zh-Hans": "选择你的语言", "zh-HK": "選擇你的語言", "zh-TW": "選擇你的語言", "de": "Sprache auswählen", "el": "Επιλέξτε τη γλώσσα σας", "es": "Elige tu idioma", "it": "Scegli la tua lingua", "ja": "言語を選択", "ko": "언어 선택", "pt-BR": "Escolha seu idioma", "pt-PT": "Escolha o seu idioma", "ro": "Alege limba", "ru": "Выберите язык", "th": "เลือกภาษาของคุณ", "tr": "Dilinizi seçin"}
 }

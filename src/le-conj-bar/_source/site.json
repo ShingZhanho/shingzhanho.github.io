@@ -1,15 +1,97 @@
 {
   "locales": {
-    "en-GB": {"path": "en-gb", "formatLocale": "en_GB"},
-    "fr": {"path": "fr", "formatLocale": "fr_FR"}
+    "de": {
+      "path": "de",
+      "formatLocale": "de_DE"
+    },
+    "el": {
+      "path": "el",
+      "formatLocale": "el_GR"
+    },
+    "en-GB": {
+      "path": "en-gb",
+      "formatLocale": "en_GB"
+    },
+    "es": {
+      "path": "es",
+      "formatLocale": "es_ES"
+    },
+    "fr": {
+      "path": "fr",
+      "formatLocale": "fr_FR"
+    },
+    "it": {
+      "path": "it",
+      "formatLocale": "it_IT"
+    },
+    "ja": {
+      "path": "ja",
+      "formatLocale": "ja_JP"
+    },
+    "ko": {
+      "path": "ko",
+      "formatLocale": "ko_KR"
+    },
+    "pt-BR": {
+      "path": "pt-br",
+      "formatLocale": "pt_BR"
+    },
+    "pt-PT": {
+      "path": "pt-pt",
+      "formatLocale": "pt_PT"
+    },
+    "ro": {
+      "path": "ro",
+      "formatLocale": "ro_RO"
+    },
+    "ru": {
+      "path": "ru",
+      "formatLocale": "ru_RU"
+    },
+    "th": {
+      "path": "th",
+      "formatLocale": "th_TH"
+    },
+    "tr": {
+      "path": "tr",
+      "formatLocale": "tr_TR"
+    },
+    "zh-Hans": {
+      "path": "zh-hans",
+      "formatLocale": "zh_Hans_CN"
+    },
+    "zh-HK": {
+      "path": "zh-hk",
+      "formatLocale": "zh_Hant_HK"
+    },
+    "zh-TW": {
+      "path": "zh-tw",
+      "formatLocale": "zh_Hant_TW"
+    }
   },
   "pages": [
-    {"template": "product.template.html", "path": "index.html"},
-    {"template": "support.template.html", "path": "support/index.html"},
-    {"template": "privacy.template.html", "path": "privacy/index.html"},
-    {"template": "languages.template.html", "path": "languages/index.html"}
+    {
+      "template": "product.template.html",
+      "path": "index.html"
+    },
+    {
+      "template": "support.template.html",
+      "path": "support/index.html"
+    },
+    {
+      "template": "privacy.template.html",
+      "path": "privacy/index.html"
+    },
+    {
+      "template": "languages.template.html",
+      "path": "languages/index.html"
+    }
   ],
   "sharedPages": [
-    {"template": "index.template.html", "path": "index.html", "locale": "en-GB"}
+    {
+      "template": "index.template.html",
+      "path": "index.html",
+      "locale": "en-GB"
+    }
   ]
 }

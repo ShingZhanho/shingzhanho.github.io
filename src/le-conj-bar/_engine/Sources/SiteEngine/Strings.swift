@@ -59,8 +59,11 @@ struct Catalogue {
                 _ = try splitKey(qualified)
                 var variants: [String: Message] = [:]
                 var fields: Set<String>?
-                for locale in locales {
-                    guard let text = entries[key]?[locale] else { throw TemplateError("\(file.path): \(qualified) [\(locale)]: Missing translation") }
+                // Some pages intentionally exist only in particular languages. Missing
+                // variants remain errors when referenced, not when unused.
+                for locale in entries[key]!.keys.sorted() {
+                    guard locales.contains(locale) else { throw TemplateError("\(file.path): Unknown locale '\(locale)'") }
+                    let text = entries[key]![locale]!
                     do {
                         let message = try Message(text)
                         if let fields, fields != message.fields { throw TemplateError("Placeholder names differ between languages") }

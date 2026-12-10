@@ -129,11 +129,16 @@ public final class Engine {
                     try validate(cache[included.path]!, file: included, locale: locale)
                 }
             case .conditional(let branches, let fallback, _):
+                // Validate string availability only in the branch this locale
+                // renders. Parsing and include loading still check every branch.
+                var selected = fallback
                 for (condition, children, location) in branches {
-                    try located(location, locale: locale) { _ = try boolean(condition, locale: locale) }
-                    try validate(children, file: file, locale: locale)
+                    if try located(location, locale: locale, { try boolean(condition, locale: locale) }) {
+                        selected = children
+                        break
+                    }
                 }
-                try validate(fallback, file: file, locale: locale)
+                try validate(selected, file: file, locale: locale)
             }
         }
     }

@@ -2,11 +2,26 @@
 <html lang="{{#str common::document.language}}">
 <head>
   {{#include "./partials/head.template.html"}}
+  <link rel="alternate" hreflang="de" href="https://jacobshing.com/le-conj-bar/de/">
+  <link rel="alternate" hreflang="el" href="https://jacobshing.com/le-conj-bar/el/">
+  <link rel="alternate" hreflang="en-GB" href="https://jacobshing.com/le-conj-bar/en-gb/">
+  <link rel="alternate" hreflang="es" href="https://jacobshing.com/le-conj-bar/es/">
+  <link rel="alternate" hreflang="fr" href="https://jacobshing.com/le-conj-bar/fr/">
+  <link rel="alternate" hreflang="it" href="https://jacobshing.com/le-conj-bar/it/">
+  <link rel="alternate" hreflang="ja" href="https://jacobshing.com/le-conj-bar/ja/">
+  <link rel="alternate" hreflang="ko" href="https://jacobshing.com/le-conj-bar/ko/">
+  <link rel="alternate" hreflang="pt-BR" href="https://jacobshing.com/le-conj-bar/pt-br/">
+  <link rel="alternate" hreflang="pt-PT" href="https://jacobshing.com/le-conj-bar/pt-pt/">
+  <link rel="alternate" hreflang="ro" href="https://jacobshing.com/le-conj-bar/ro/">
+  <link rel="alternate" hreflang="ru" href="https://jacobshing.com/le-conj-bar/ru/">
+  <link rel="alternate" hreflang="th" href="https://jacobshing.com/le-conj-bar/th/">
+  <link rel="alternate" hreflang="tr" href="https://jacobshing.com/le-conj-bar/tr/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://jacobshing.com/le-conj-bar/zh-hans/">
+  <link rel="alternate" hreflang="zh-HK" href="https://jacobshing.com/le-conj-bar/zh-hk/">
+  <link rel="alternate" hreflang="zh-TW" href="https://jacobshing.com/le-conj-bar/zh-tw/">
   <title>{{#str product::meta.title}}</title>
   <meta name="description" content="{{#str product::meta.description}}">
   <link rel="canonical" href="https://jacobshing.com{{#str common::path.localized suffix=""}}">
-  <link rel="alternate" hreflang="en-GB" href="https://jacobshing.com/le-conj-bar/en-gb/">
-  <link rel="alternate" hreflang="fr" href="https://jacobshing.com/le-conj-bar/fr/">
   <link rel="alternate" hreflang="x-default" href="https://jacobshing.com/le-conj-bar/">
   <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/le-conj-bar/product.css?v=entrance-14">
@@ -52,7 +67,7 @@
       <div class="preorder-copy">
         <h2 id="preorder-title">{{#str product::preorder.heading}}</h2>
         <p>{{#str product::preorder.offer}}<sup class="footnote"><a id="footnote-1-ref" href="#footnote-1" aria-label="{{#str common::footnote.reference number=1}}">1</a></sup>{{#str product::preorder.installation}}</p>
-        <a class="preorder-badge" href="#" aria-label="{{#str product::preorder.link}}"><img src="{{#str common::path.localized suffix="assets/pre-order-mac-app-store.svg"}}{{#if localeIsOneOf("en-GB")}}?v=2{{#endif}}" alt="{{#str product::preorder.badge}}"></a>
+        <a class="preorder-badge" href="#" aria-label="{{#str product::preorder.link}}"><img src="{{#str common::path.localizedAsset suffix="pre-order-mac-app-store.svg"}}{{#if localeIsOneOf("en-GB")}}?v=2{{#endif}}" alt="{{#str product::preorder.badge}}"></a>
         <p class="preorder-requirement">{{#str product::preorder.requirement}}<br>{{#str product::preorder.releaseDate date=formatDate($releaseDate, "yMMMMd")}}</p>
       </div>
       <img class="preorder-icon" src="/le-conj-bar/assets/icon-dark.png" alt="" width="280" height="280">
@@ -74,7 +89,7 @@
           <a href="{{#str common::path.localized suffix="support/"}}">{{#str common::navigation.support}}</a>
         </nav>
         <nav class="footer-languages" aria-label="{{#str common::navigation.language}}">
-          <a href="{{#str common::path.localized suffix="languages/"}}" title="{{#str common::navigation.language}}">{{#if localeIsOneOf("fr")}}Français{{#else}}English (UK){{#endif}}</a>
+          <a href="{{#str common::path.localized suffix="languages/"}}" title="{{#str common::navigation.language}}">{{#str common::language.nativeName}}</a>
         </nav>
       </div>
     </div>

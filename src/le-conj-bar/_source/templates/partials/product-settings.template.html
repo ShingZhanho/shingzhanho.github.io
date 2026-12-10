@@ -38,15 +38,15 @@
         <source data-hdr-source media="not all" srcset="/le-conj-bar/assets/customisability-hdr.png" type="image/png">
         <img src="/le-conj-bar/assets/customisability-sdr.png" width="1600" height="1200" alt="" loading="lazy" decoding="async">
       </picture>
-      <div class="settings-window" style="{{#if localeIsOneOf("fr")}}--settings-width:709px;--settings-ratio:1.18166667{{#else}}--settings-width:720px;--settings-ratio:1.20000000{{#endif}}">
+      <div class="settings-window" style="--settings-width:{{#str assets::settings.pointWidth}}px;--settings-ratio:{{#str assets::settings.ratio}}">
         <div class="settings-window-blur" aria-hidden="true"></div>
         <div class="settings-pages">
-          <img class="settings-page is-active" src="{{#str common::path.localized suffix="assets/settings/general.png"}}" width="{{#if localeIsOneOf("fr")}}1418{{#else}}1440{{#endif}}" height="1200" alt="{{#str product::settings.general}}" aria-hidden="false" decoding="async" loading="lazy">
-          <img class="settings-page" src="{{#str common::path.localized suffix="assets/settings/keyboard.png"}}" width="{{#if localeIsOneOf("fr")}}1418{{#else}}1440{{#endif}}" height="1200" alt="{{#str product::settings.keyboard.title}}" aria-hidden="true" decoding="async" loading="lazy">
-          <img class="settings-page" src="/le-conj-bar/assets/settings/languages.png" width="1490" height="1200" alt="{{#str product::settings.languages.image}}" aria-hidden="true" decoding="async" loading="lazy">
-          <img class="settings-page" src="{{#str common::path.localized suffix="assets/settings/appearance.png"}}" width="{{#if localeIsOneOf("fr")}}1418{{#else}}1440{{#endif}}" height="1200" alt="{{#str product::settings.appearance.title}}" aria-hidden="true" decoding="async" loading="lazy">
-          <img class="settings-page" src="{{#str common::path.localized suffix="assets/settings/tense-codes.png"}}" width="{{#if localeIsOneOf("fr")}}1418{{#else}}1440{{#endif}}" height="1200" alt="{{#str product::settings.tenseCodes.title}}" aria-hidden="true" decoding="async" loading="lazy">
-          <img class="settings-page" src="{{#str common::path.localized suffix="assets/settings/pronoun.png"}}" width="{{#if localeIsOneOf("fr")}}1418{{#else}}1440{{#endif}}" height="1200" alt="{{#str product::settings.pronouns.title}}" aria-hidden="true" decoding="async" loading="lazy">
+          <img class="settings-page is-active" src="{{#str common::path.localizedAsset suffix="settings/general.png"}}" width="{{#str assets::settings.pixelWidth}}" height="1200" alt="{{#str product::settings.general}}" aria-hidden="false" decoding="async" loading="lazy">
+          <img class="settings-page" src="{{#str common::path.localizedAsset suffix="settings/keyboard.png"}}" width="{{#str assets::settings.pixelWidth}}" height="1200" alt="{{#str product::settings.keyboard.title}}" aria-hidden="true" decoding="async" loading="lazy">
+          <img class="settings-page" src="{{#str assets::languages.imagePath}}" width="{{#str assets::languages.pixelWidth}}" height="1200" alt="{{#str product::settings.languages.image}}" aria-hidden="true" decoding="async" loading="lazy">
+          <img class="settings-page" src="{{#str common::path.localizedAsset suffix="settings/appearance.png"}}" width="{{#str assets::settings.pixelWidth}}" height="1200" alt="{{#str product::settings.appearance.title}}" aria-hidden="true" decoding="async" loading="lazy">
+          <img class="settings-page" src="{{#str common::path.localizedAsset suffix="settings/tense-codes.png"}}" width="{{#str assets::settings.pixelWidth}}" height="1200" alt="{{#str product::settings.tenseCodes.title}}" aria-hidden="true" decoding="async" loading="lazy">
+          <img class="settings-page" src="{{#str common::path.localizedAsset suffix="settings/pronoun.png"}}" width="{{#str assets::settings.pixelWidth}}" height="1200" alt="{{#str product::settings.pronouns.title}}" aria-hidden="true" decoding="async" loading="lazy">
         </div>
       </div>
     </div></div>

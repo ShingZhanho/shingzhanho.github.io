@@ -2,10 +2,25 @@
 <html lang="{{#str common::document.language}}">
 <head>
   {{#include "./partials/head.template.html"}}
+  <link rel="alternate" hreflang="de" href="https://jacobshing.com/le-conj-bar/de/support/">
+  <link rel="alternate" hreflang="el" href="https://jacobshing.com/le-conj-bar/el/support/">
+  <link rel="alternate" hreflang="en-GB" href="https://jacobshing.com/le-conj-bar/en-gb/support/">
+  <link rel="alternate" hreflang="es" href="https://jacobshing.com/le-conj-bar/es/support/">
+  <link rel="alternate" hreflang="fr" href="https://jacobshing.com/le-conj-bar/fr/support/">
+  <link rel="alternate" hreflang="it" href="https://jacobshing.com/le-conj-bar/it/support/">
+  <link rel="alternate" hreflang="ja" href="https://jacobshing.com/le-conj-bar/ja/support/">
+  <link rel="alternate" hreflang="ko" href="https://jacobshing.com/le-conj-bar/ko/support/">
+  <link rel="alternate" hreflang="pt-BR" href="https://jacobshing.com/le-conj-bar/pt-br/support/">
+  <link rel="alternate" hreflang="pt-PT" href="https://jacobshing.com/le-conj-bar/pt-pt/support/">
+  <link rel="alternate" hreflang="ro" href="https://jacobshing.com/le-conj-bar/ro/support/">
+  <link rel="alternate" hreflang="ru" href="https://jacobshing.com/le-conj-bar/ru/support/">
+  <link rel="alternate" hreflang="th" href="https://jacobshing.com/le-conj-bar/th/support/">
+  <link rel="alternate" hreflang="tr" href="https://jacobshing.com/le-conj-bar/tr/support/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://jacobshing.com/le-conj-bar/zh-hans/support/">
+  <link rel="alternate" hreflang="zh-HK" href="https://jacobshing.com/le-conj-bar/zh-hk/support/">
+  <link rel="alternate" hreflang="zh-TW" href="https://jacobshing.com/le-conj-bar/zh-tw/support/">
   <title>{{#str support::title}}</title>
   <link rel="canonical" href="https://jacobshing.com{{#str common::path.localized suffix="support/"}}">
-  <link rel="alternate" hreflang="en-GB" href="https://jacobshing.com/le-conj-bar/en-gb/support/">
-  <link rel="alternate" hreflang="fr" href="https://jacobshing.com/le-conj-bar/fr/support/">
   {{#include "./partials/information-assets.template.html"}}
 </head>
 <body>
@@ -35,7 +50,7 @@
       <p>{{#str support::report.description}}</p>
       <h2>{{#str support::pasting.heading}}</h2>
       <p>{{#str support::pasting.description}}</p>
-      <h2>{{#str common::verification.heading}}</h2>
+      <h2>{{#str support::verification.heading}}</h2>
       <p>{{#str support::verification.description}}</p>
       <h2>{{#str support::privacy.heading}}</h2>
       <p>{{#str support::privacy.beforeLink}}<a href="{{#str common::path.localized suffix="privacy/"}}">{{#str support::privacy.link}}</a>{{#str support::privacy.afterLink}}</p>
@@ -50,7 +65,7 @@
       <p>{{#str common::footer.copyright year=$copyrightYear}}</p>
       <a href="{{#str common::path.localized suffix="privacy/"}}">{{#str common::navigation.privacy}}</a>
       <nav class="languages" aria-label="{{#str common::navigation.language}}">
-          <a href="{{#str common::path.localized suffix="languages/"}}?page=support" title="{{#str common::navigation.language}}">{{#if localeIsOneOf("fr")}}Français{{#else}}English (UK){{#endif}}</a>
+          <a href="{{#str common::path.localized suffix="languages/"}}?page=support" title="{{#str common::navigation.language}}">{{#str common::language.nativeName}}</a>
         </nav>
     </div>
   </div></footer>
