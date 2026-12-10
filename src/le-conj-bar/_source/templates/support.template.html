@@ -50,8 +50,8 @@
       <p>{{#str common::footer.copyright year=$copyrightYear}}</p>
       <a href="{{#str common::path.localized suffix="privacy/"}}">{{#str common::navigation.privacy}}</a>
       <nav class="languages" aria-label="{{#str common::navigation.language}}">
-        <a href="/le-conj-bar/en-gb/support/" lang="en-GB"{{#if localeIsOneOf("en-GB")}} aria-current="true"{{#endif}}>English (UK)</a><span aria-hidden="true">|</span><a href="/le-conj-bar/fr/support/" lang="fr"{{#if localeIsOneOf("fr")}} aria-current="true"{{#endif}}>Français</a>
-      </nav>
+          <a href="{{#str common::path.localized suffix="languages/"}}?page=support" title="{{#str common::navigation.language}}">{{#if localeIsOneOf("fr")}}Français{{#else}}English (UK){{#endif}}</a>
+        </nav>
     </div>
   </div></footer>
 </body>

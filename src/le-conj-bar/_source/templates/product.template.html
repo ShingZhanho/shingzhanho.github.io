@@ -74,9 +74,7 @@
           <a href="{{#str common::path.localized suffix="support/"}}">{{#str common::navigation.support}}</a>
         </nav>
         <nav class="footer-languages" aria-label="{{#str common::navigation.language}}">
-          <a href="/le-conj-bar/en-gb/" lang="en-GB" hreflang="en-GB"{{#if localeIsOneOf("en-GB")}} aria-current="true"{{#endif}}>English (UK)</a>
-          <span aria-hidden="true">|</span>
-          <a href="/le-conj-bar/fr/" lang="fr" hreflang="fr"{{#if localeIsOneOf("fr")}} aria-current="true"{{#endif}}>Français</a>
+          <a href="{{#str common::path.localized suffix="languages/"}}" title="{{#str common::navigation.language}}">{{#if localeIsOneOf("fr")}}Français{{#else}}English (UK){{#endif}}</a>
         </nav>
       </div>
     </div>

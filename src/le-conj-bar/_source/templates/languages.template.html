@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{#str common::document.language}}">
+<head>
+  {{#include "./partials/head.template.html"}}
+  <title>{{#str languages::title}}</title>
+  <link rel="canonical" href="https://jacobshing.com{{#str common::path.localized suffix="languages/"}}">
+  <link rel="alternate" hreflang="en-GB" href="https://jacobshing.com/le-conj-bar/en-gb/languages/">
+  <link rel="alternate" hreflang="fr" href="https://jacobshing.com/le-conj-bar/fr/languages/">
+  {{#include "./partials/information-assets.template.html"}}
+  <link rel="stylesheet" href="/le-conj-bar/languages.css">
+  <script src="/le-conj-bar/languages.js" defer></script>
+</head>
+<body class="language-selection-page">
+  <header class="product-nav"><div class="product-nav-content">
+    <a class="brand" href="{{#str common::path.localized suffix=""}}"><img src="/le-conj-bar/assets/icon-light.png" alt="" width="28" height="28"><span>Le Conj Bar</span></a>
+    {{#include "./partials/menu-button.template.html"}}
+    <nav id="page-nav-links" class="nav-panel" aria-label="{{#str common::navigation.label}}">
+      <a href="{{#str common::path.localized suffix=""}}">{{#str common::navigation.product}}</a>
+      <a href="{{#str common::path.localized suffix="privacy/"}}">{{#str common::navigation.privacy}}</a>
+      <a href="{{#str common::path.localized suffix="support/"}}">{{#str common::navigation.support}}</a>
+    </nav>
+  </div></header>
+  <nav class="floating-nav" aria-label="{{#str common::navigation.language}}" aria-hidden="true" inert><div class="floating-nav-content">
+    <span class="floating-title">{{#str common::navigation.language}}</span>
+    {{#include "./partials/floating-menu-button.template.html"}}
+    <div class="floating-links nav-panel" id="floating-nav-links">
+      <a href="{{#str common::path.localized suffix=""}}">{{#str common::navigation.product}}</a>
+      <a href="{{#str common::path.localized suffix="support/"}}">{{#str common::navigation.support}}</a>
+    </div>
+  </div></nav>
+  <main>
+    <section aria-labelledby="language-heading">
+      <div class="page-heading">
+        <h1 id="language-heading">{{#str languages::heading}}</h1>
+      </div>
+      <!-- Keep languages ordered by their locale key. -->
+      <ul class="language-choices">
+        <li><a href="/le-conj-bar/en-gb/" hreflang="en-GB" lang="en-GB" data-language-choice>English</a></li>
+        <li><a href="/le-conj-bar/fr/" hreflang="fr" lang="fr" data-language-choice>Français</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer><div class="footer-content">
+    <nav class="breadcrumb" aria-label="{{#str common::navigation.breadcrumb}}">
+      <span class="breadcrumb-chevron" aria-hidden="true">expand_more</span><a href="{{#str common::path.localized suffix=""}}">Le Conj Bar</a><span class="breadcrumb-chevron" aria-hidden="true">expand_more</span><span aria-current="page">{{#str common::navigation.language}}</span>
+    </nav>
+    <div class="footer-bottom">
+      <p>{{#str common::footer.copyright year=$copyrightYear}}</p>
+      <a href="{{#str common::path.localized suffix="privacy/"}}">{{#str common::navigation.privacy}}</a>
+      <a href="{{#str common::path.localized suffix="support/"}}">{{#str common::navigation.support}}</a>
+    </div>
+  </div></footer>
+</body>
+</html>

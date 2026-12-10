@@ -1,0 +1,12 @@
+.language-selection-page { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.language-selection-page main { flex: 1; width: min(980px, calc(100% - 80px)); padding-bottom: 80px; }
+.language-selection-page .page-heading { padding: 64px 0 32px; text-align: left; }
+.language-selection-page .page-heading h1 { margin: 0; font-size: 32px; line-height: 1.125; letter-spacing: -.025em; }
+.language-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 6px; list-style: none; padding: 0; margin: 0; }
+.language-choices a { display: inline-block; padding: 3px 0; font-size: 17px; line-height: 26px; }
+@media (max-width: 734px) {
+  .language-selection-page main { width: calc(100% - 40px); padding-bottom: 64px; }
+  .language-selection-page .page-heading { padding: 44px 0 28px; }
+  .language-selection-page .page-heading h1 { font-size: 28px; line-height: 1.15; }
+  .language-choices { grid-template-columns: 1fr; }
+}

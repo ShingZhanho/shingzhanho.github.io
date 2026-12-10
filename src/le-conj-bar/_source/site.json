@@ -6,7 +6,8 @@
   "pages": [
     {"template": "product.template.html", "path": "index.html"},
     {"template": "support.template.html", "path": "support/index.html"},
-    {"template": "privacy.template.html", "path": "privacy/index.html"}
+    {"template": "privacy.template.html", "path": "privacy/index.html"},
+    {"template": "languages.template.html", "path": "languages/index.html"}
   ],
   "sharedPages": [
     {"template": "index.template.html", "path": "index.html", "locale": "en-GB"}
