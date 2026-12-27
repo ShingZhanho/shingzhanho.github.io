@@ -360,23 +360,23 @@
     "th": "/le-conj-bar/assets/th/{suffix}",
     "tr": "/le-conj-bar/assets/tr/{suffix}"
   },
-  "permission.openTool": {
-    "en-GB": "Open the permission tool in Le Conj Bar",
-    "fr": "Ouvrir l’outil d’autorisation dans Le Conj Bar",
-    "zh-Hans": "在 Le Conj Bar 中打开权限工具",
-    "zh-HK": "在 Le Conj Bar 中開啟權限工具",
-    "zh-TW": "在 Le Conj Bar 中開啟權限工具",
-    "de": "Berechtigungswerkzeug in Le Conj Bar öffnen",
-    "es": "Abrir la herramienta de permisos en Le Conj Bar",
-    "it": "Apri lo strumento per i permessi in Le Conj Bar",
-    "ja": "Le Conj Bar で許可の設定ツールを開く",
-    "ko": "Le Conj Bar에서 권한 설정 도구 열기",
-    "pt-PT": "Abrir a ferramenta de permissões no Le Conj Bar",
-    "pt-BR": "Abrir a ferramenta de permissões no Le Conj Bar",
-    "el": "Άνοιγμα του εργαλείου αδειών στο Le Conj Bar",
-    "ro": "Deschide instrumentul pentru permisiuni în Le Conj Bar",
-    "ru": "Открыть инструмент настройки разрешений в Le Conj Bar",
-    "tr": "Le Conj Bar’da izin aracını aç",
-    "th": "เปิดเครื่องมือสิทธิ์ใน Le Conj Bar"
+  "clipboard.instructions": {
+    "en-GB": "Confirm the result to copy it to the clipboard. In the app where you’re writing, press ⌘V to paste it.",
+    "fr": "Validez le résultat pour le copier dans le presse-papiers. Dans l’app où vous écrivez, appuyez sur ⌘V pour le coller.",
+    "zh-Hans": "确认后，结果会复制到剪贴板。在你使用的应用中按 ⌘V 即可粘贴。",
+    "zh-HK": "確認後，結果會複製到剪貼簿。在你使用的 App 中按 ⌘V 即可貼上。",
+    "zh-TW": "確認後，結果會拷貝到剪貼簿。在你使用的 App 中按下 ⌘V 即可貼上。",
+    "de": "Bestätige das Ergebnis, um es in die Zwischenablage zu kopieren. Drücke in der App, in der du schreibst, ⌘V, um es einzufügen.",
+    "es": "Confirma el resultado para copiarlo en el portapapeles. En la app donde estés escribiendo, pulsa ⌘V para pegarlo.",
+    "it": "Conferma il risultato per copiarlo negli appunti. Nell’app in cui scrivi, premi ⌘V per incollarlo.",
+    "pt-PT": "Confirme o resultado para o copiar para o clipboard. Na aplicação onde está a escrever, prima ⌘V para o colar.",
+    "pt-BR": "Confirme o resultado para copiá-lo para a área de transferência. No app em que está escrevendo, pressione ⌘V para colá-lo.",
+    "ja": "結果を確定するとクリップボードにコピーされます。入力先のアプリで⌘Vを押すとペーストできます。",
+    "ko": "결과를 확정하면 클립보드에 복사됩니다. 글을 쓰는 앱에서 ⌘V를 눌러 붙여넣으세요.",
+    "el": "Επιβεβαιώστε το αποτέλεσμα για να το αντιγράψετε στο πρόχειρο. Στην εφαρμογή όπου γράφετε, πατήστε ⌘V για επικόλληση.",
+    "ro": "Confirmă rezultatul pentru a-l copia în clipboard. În aplicația în care scrii, apasă ⌘V pentru a-l lipi.",
+    "ru": "Подтвердите результат, чтобы скопировать его в буфер обмена. В приложении, где вы пишете, нажмите ⌘V, чтобы вставить его.",
+    "tr": "Sonucu panoya kopyalamak için onaylayın. Yazı yazdığınız uygulamada ⌘V tuşlarına basarak yapıştırın.",
+    "th": "ยืนยันผลลัพธ์เพื่อคัดลอกไปยังคลิปบอร์ด แล้วกด ⌘V ในแอปที่คุณกำลังเขียนเพื่อวางผลลัพธ์"
   }
 }
